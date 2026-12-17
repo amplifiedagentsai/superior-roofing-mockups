@@ -188,7 +188,47 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
  footer .cols{grid-template-columns:1fr}
  .bigcall b{font-size:24px}
 }
-</style></head>
+
+.smap-wrap{position:relative}
+.smap{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(60,40,20,.12);overflow:hidden;background:#fffdf9}
+.smap text{font-family:var(--sans)}
+.smap .zone,.smap .hw,.smap .i20,.smap .i20t,.smap .hwchip,.smap .fine,.smap .ngl,.smap .ngs{pointer-events:none}
+.smap .zone{fill:rgba(193,29,66,.05);stroke:rgba(193,29,66,.35);stroke-width:2.5;stroke-dasharray:9 7}
+.smap .hw{fill:none;stroke:#cfc6b6;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.smap .i20{fill:none;stroke:#2d2e32;stroke-width:5;stroke-dasharray:16 9;stroke-linecap:butt}
+.smap .i20t{font-size:20px;font-weight:700;fill:#7a7266}
+.smap .hwchip rect{fill:#fff;stroke:#8c8274;stroke-width:2}.smap .hwchip text{font-size:16px;font-weight:700;fill:#2d2e32}
+.smap .tl{font-size:23px;font-weight:700;fill:#2d2e32;paint-order:stroke;stroke:#fffdf9;stroke-width:7px;stroke-linejoin:round;pointer-events:none;transition:fill .15s}
+.smap .tl.big{font-size:27px;fill:#9f1536;letter-spacing:.04em}
+.smap .pin{cursor:pointer;outline:none}
+.smap .hit{fill:transparent}
+.smap .halo{fill:rgba(193,29,66,.18);opacity:0;transition:opacity .15s}
+.smap .dot{stroke:#fff;stroke-width:3;transition:transform .18s,fill .18s;transform-box:fill-box;transform-origin:center}
+.smap .pin.m .dot{fill:#2d2e32}.smap .pin.n .dot{fill:#C11D42}.smap .pin.home .dot{fill:#C11D42;stroke:#fff}
+.smap .ring{fill:rgba(193,29,66,.16)}
+.smap .pin.active .halo{opacity:1}.smap .pin.active .dot{transform:scale(1.6);fill:#C11D42}.smap .pin.active .tl{fill:#C11D42}
+.smap .pin:focus-visible .halo{opacity:1}
+.smap .rfill{fill:url(#ngp);transition:.2s}.smap .rline{stroke:#C11D42;stroke-opacity:.55;stroke-width:2.5;stroke-dasharray:9 7}
+.smap .ngl{font-size:34px;font-weight:800;letter-spacing:.14em;fill:#9f1536}.smap .ngs{font-size:19px;font-weight:600;fill:#6b4048}
+.smap .reg.active .rfill{fill:rgba(193,29,66,.22)}
+.smap .fine{font-size:15px;fill:#8a8275;font-weight:600}
+.mapcap{margin-top:16px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:8px;padding:16px 20px;font-size:16.5px;color:var(--ink2);min-height:84px}
+.mapcap b{font-family:var(--serif);font-size:21px;color:var(--ink);display:block;margin-bottom:2px}
+.mapcap .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.mapcap .acts .btn{padding:10px 16px;font-size:15.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14.5px;font-weight:600;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%}
+.legend i.home{background:#C11D42;box-shadow:0 0 0 4px rgba(193,29,66,.2)}.legend i.m{background:#2d2e32}.legend i.n{background:#C11D42}
+.legend i.ng{border-radius:3px;background:repeating-linear-gradient(-45deg,rgba(193,29,66,.5) 0 2px,transparent 2px 5px);border:1px dashed #C11D42}
+.legend i.hw{border-radius:3px;width:20px;height:6px;background:#cfc6b6}.legend i.i20{border-radius:0;width:20px;height:0;border-top:4px dashed #2d2e32;background:none}
+.grp{margin-top:24px}.grp h3{font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:2px}
+.townlist .pill{font:inherit;font-weight:600;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:8px 18px;cursor:pointer;transition:.15s}
+.townlist .pill.home{background:var(--red);color:#fff;border-color:var(--red)}
+.townlist .pill:hover,.townlist .pill.active{border-color:var(--red);color:var(--red);box-shadow:0 0 0 3px rgba(193,29,66,.16)}
+.townlist .pill.home:hover,.townlist .pill.home.active{color:#fff;background:var(--red-d)}
+.areabtns{margin-top:22px}
+@media(max-width:680px){.smap .tl{font-size:26px}.smap .ngl{font-size:36px}.legend{font-size:13.5px}}
+</style><link rel="icon" href="../assets/mark.png"></head>
 <body>
 <div class="mock"><b>Option A</b> · Trust-first classic · Homepage design mockup for Superior Roofing Company of Georgia — not a live page</div>
 <div class="util"><div class="wrap"><span class="hide-m">Veteran- and family-owned since 1990 · Free estimates</span><span>Call us today: <a href="tel:+17705044652">770-504-4652</a></span></div></div>
@@ -206,7 +246,7 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
   <h1>The Roofer Georgia Families Call for Life.</h1>
   <p class="lead">Every job we do is the start of a relationship. Honest answers about your roof, a crew that shows up when we say we will, and work we stand behind for years to come.</p>
   <div class="ctas"><a class="btn btn-red" href="tel:+17705044652"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.4.55 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.3.55 3.4a1 1 0 01-.25 1z"/></svg> Call 770-504-4652</a><a class="btn btn-line" href="#estimate">Request a Free Estimate</a></div>
-  <small>Proudly serving Monroe and northeast Georgia homeowners</small>
+  <small>Proudly serving Monroe, the North Metro and Northern Georgia homeowners</small>
  </div>
 </section>
 
@@ -215,12 +255,12 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
   <div class="award"><img src="../assets/diamond.png" alt="CertainTeed Customer TrackRecord Diamond Approval Award 2025, presented to Superior Roofing Company of Georgia"><span>The only CertainTeed Diamond Award winner in Georgia</span></div>
   <div class="badges">
    <div class="badge"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 4.8L20 8l-4 3.9.9 5.6L12 14.9 7.1 17.5 8 11.9 4 8l5.6-1.2zM7 22l2-4.2 3 1.6 3-1.6 2 4.2-5-2.6z"/></svg><strong>ShingleMaster Premier</strong><span>CertainTeed credentialed roofing company</span></div>
-   <div class="badge"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 1l9 4v6c0 5.5-3.8 10.7-9 12-5.2-1.3-9-6.5-9-12V5zm-1 14l7-7-1.4-1.4L11 12.2 8.4 9.6 7 11z"/></svg><strong>1,000+ reviews</strong><span>About 739 on CertainTeed and 391 on Google</span></div>
+   <div class="badge"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 1l9 4v6c0 5.5-3.8 10.7-9 12-5.2-1.3-9-6.5-9-12V5zm-1 14l7-7-1.4-1.4L11 12.2 8.4 9.6 7 11z"/></svg><strong>1,000+ reviews</strong><span>About 746 on CertainTeed and 408 on Google</span></div>
    <div class="badge"><img src="../assets/bbb.png" alt="BBB Accredited Business"><strong>A+ rated</strong><span>Better Business Bureau</span></div>
    <div class="badge"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M5 3v18h2v-7h5l1 2h6V5h-5l-1-2z"/></svg><strong>Veteran &amp; family-owned</strong><span>Serving Georgia homeowners since 1990</span></div>
    <div class="badge"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 12v2h8v-2zm0 4v2h8v-2z"/></svg><strong>Best Pick Reports</strong><span>Listed for 25 years</span></div>
    <div class="badge"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a4 4 0 00-4 4v4H6a2 2 0 00-2 2v8h16v-8a2 2 0 00-2-2h-2V6a4 4 0 00-4-4zm0 2a2 2 0 012 2v4h-4V6a2 2 0 012-2z"/></svg><strong>Drug-free workplace</strong><span>State of Georgia certified</span></div>
-   <div class="badge" style="grid-column:span 2"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3z"/></svg><strong>Residential roofing specialists</strong><span>Replacements and repairs for homes across Monroe and the surrounding towns</span></div>
+   <div class="badge" style="grid-column:span 2"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3z"/></svg><strong>Residential roofing specialists</strong><span>Replacements and repairs for homes across Monroe, the North Metro and Northern Georgia</span></div>
   </div>
  </div>
 </div>
@@ -301,7 +341,7 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
 
 <section id="reviews">
  <div class="wrap">
-  <div class="revbar"><div class="big">1,000+</div><div>reviews across the web<br>about 739 on CertainTeed + 391 on Google</div><div style="display:flex;align-items:center;gap:10px;color:#c9962b"><span class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.7L7 14.5 1.7 9.5l7.2-.9z"/></svg><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.7L7 14.5 1.7 9.5l7.2-.9z"/></svg><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.7L7 14.5 1.7 9.5l7.2-.9z"/></svg><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.7L7 14.5 1.7 9.5l7.2-.9z"/></svg><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.7L7 14.5 1.7 9.5l7.2-.9z"/></svg></span><span style="color:var(--ink);font-weight:700">Five-star rated</span></div></div>
+  <div class="revbar"><div class="big">1,000+</div><div>reviews across the web<br>about 746 on CertainTeed + 408 on Google</div><div style="display:flex;align-items:center;gap:10px;color:#c9962b"><span class="stars" aria-label="5 stars"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.7L7 14.5 1.7 9.5l7.2-.9z"/></svg><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.7L7 14.5 1.7 9.5l7.2-.9z"/></svg><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.7L7 14.5 1.7 9.5l7.2-.9z"/></svg><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.7L7 14.5 1.7 9.5l7.2-.9z"/></svg><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.7L7 14.5 1.7 9.5l7.2-.9z"/></svg></span><span style="color:var(--ink);font-weight:700">Five-star rated</span></div></div>
   <div class="head" style="margin-bottom:30px"><span class="eyebrow">What our neighbors say</span><h2>Homeowners recommend us to everyone they know.</h2></div>
   <div class="revwidget"><review-widget widget-id="widget-d2047763-67e6-41ce-8655-de3d5b5ea804"></review-widget></div>
  </div>
@@ -330,11 +370,49 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
   <div>
    <span class="eyebrow">Areas we serve</span>
    <h2>Your Monroe roofer, and your neighbors' too.</h2>
-   <p style="color:var(--ink2)">We're based in Monroe and proudly serve homeowners in the towns around us in northeast Georgia.</p>
-   <div class="townlist"><span class="home"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 00-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"/></svg> Monroe</span><span>Loganville</span><span>Social Circle</span><span>Good Hope</span><span>Winder</span><span>Bethlehem</span><span>Between</span><span>Walnut Grove</span><span>Oxford</span></div>
+   <p style="color:var(--ink2)">We're based in Monroe and proudly serve homeowners in the towns around us, across the North Metro and into Northern Georgia. Tap a town to find it on the map.</p>
+   <div class="grp"><h3>Monroe &amp; surrounding towns</h3><div class="townlist"><button type="button" class="pill home" data-city="monroe">Monroe</button><button type="button" class="pill" data-city="loganville">Loganville</button><button type="button" class="pill" data-city="social-circle">Social Circle</button><button type="button" class="pill" data-city="good-hope">Good Hope</button><button type="button" class="pill" data-city="winder">Winder</button><button type="button" class="pill" data-city="bethlehem">Bethlehem</button><button type="button" class="pill" data-city="between">Between</button><button type="button" class="pill" data-city="walnut-grove">Walnut Grove</button><button type="button" class="pill" data-city="oxford">Oxford</button></div></div>
+   <div class="grp"><h3>North Metro &amp; Northern GA</h3><div class="townlist"><button type="button" class="pill" data-city="acworth">Acworth</button><button type="button" class="pill" data-city="kennesaw">Kennesaw</button><button type="button" class="pill" data-city="woodstock">Woodstock</button><button type="button" class="pill" data-city="roswell">Roswell</button><button type="button" class="pill" data-city="alpharetta">Alpharetta</button><button type="button" class="pill" data-city="cumming">Cumming</button><button type="button" class="pill" data-city="northern-ga">Northern GA</button></div></div>
    <p class="areanote">Don't see your town? <a href="tel:+17705044652">Call us at 770-504-4652</a>. We likely serve your area.</p>
+   <div class="areabtns"><a class="btn btn-red" href="../north-georgia/">See our North Metro &amp; Northern GA page <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></a></div>
   </div>
-  <div class="photo-frame"><img src="../assets/jose-4.jpg" alt="Aerial view of a newly installed dark shingle roof with a stone chimney"></div>
+  <div class="smap-wrap">
+<svg class="smap" viewBox="0 0 900 700" role="img" aria-label="Schematic map of north Georgia showing Monroe, the Monroe-area towns, the North Metro cities and Northern Georgia, with I-20 as the southern edge of the service area" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#ebe4d6"/><line x1="0" y1="0" x2="0" y2="12" stroke="#ddd3c0" stroke-width="3"/></pattern><pattern id="ngp" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#C11D42" stroke-opacity=".14" stroke-width="3"/></pattern></defs>
+<rect width="900" height="700" fill="#fffdf9"/>
+<path d="M0.0,536.8 L161.2,540.7 L258.0,544.6 L354.7,567.9 L451.5,614.6 L528.9,645.7 L606.3,673.0 L690.1,657.4 L838.5,676.9 L900,700 L0,700 Z" fill="url(#hatch)"/>
+<ellipse class="zone" cx="690" cy="490.1" rx="136" ry="152"/>
+<ellipse class="zone" cx="258.0" cy="256.7" rx="250" ry="108" transform="rotate(-14 258.0 256.7)"/>
+<g class="pin reg" data-city="northern-ga" tabindex="0" role="button" aria-label="Northern GA"><rect class="hit" x="0" y="0" width="900" height="116.7"/><rect class="rfill" x="0" y="0" width="900" height="116.7"/><line class="rline" x1="0" y1="116.7" x2="900" y2="116.7"/><text class="ngl" x="26" y="58">NORTHERN GA</text><text class="ngs" x="28" y="92">and across the north Georgia mountains</text></g>
+<polyline class="hw" points="270.9,529.0 316.0,466.8 354.7,404.6 399.9,357.9 470.9,311.2 548.2,272.3 645.0,249.0 761.1,202.3 806.2,155.6"/>
+<polyline class="hw" points="261.2,529.0 212.8,443.5 177.4,389.0 141.9,342.3 90.3,299.5 48.4,256.7 0.0,217.8"/>
+<polyline class="hw" points="267.7,529.0 277.3,466.8 287.0,389.0 293.5,334.5 322.5,291.8 374.1,241.2 419.2,186.7 438.6,116.7 438.6,0.0"/>
+<polyline class="i20" points="0.0,536.8 161.2,540.7 258.0,544.6 354.7,567.9 451.5,614.6 528.9,645.7 606.3,673.0 690.1,657.4 838.5,676.9"/>
+<g class="hwchip"><rect x="8.5" y="236.1" width="66" height="26" rx="6"/><text x="41.5" y="255.1" text-anchor="middle">I-75</text></g>
+<g class="hwchip"><rect x="393.6" y="49.2" width="90" height="26" rx="6"/><text x="438.6" y="68.2" text-anchor="middle">GA-400</text></g>
+<g class="hwchip"><rect x="744.7" y="151.8" width="66" height="26" rx="6"/><text x="777.7" y="170.8" text-anchor="middle">I-85</text></g>
+<g class="hwchip"><rect x="47.6" y="497.7" width="66" height="26" rx="6"/><text x="80.6" y="516.7" text-anchor="middle">I-20</text></g>
+<text class="i20t" x="22" y="610">I-20 · southern edge</text><text class="i20t" x="22" y="636">of our service area</text>
+<g class="pin home" data-city="monroe" tabindex="0" role="button" aria-label="Monroe, home base"><circle class="hit" cx="702.5" cy="510.9" r="34"/><circle class="halo" cx="702.5" cy="510.9" r="30"/><circle class="ring" cx="702.5" cy="510.9" r="26"/><circle class="dot" cx="702.5" cy="510.9" r="15"/><circle cx="702.5" cy="510.9" r="5.5" fill="#fff"/><text class="tl big" x="702.5" y="562.9" text-anchor="middle">MONROE</text></g>
+<g class="pin m" data-city="loganville" tabindex="0" role="button" aria-label="Loganville"><circle class="hit" cx="583.2" cy="478.2" r="26"/><circle class="halo" cx="583.2" cy="478.2" r="20"/><circle class="dot" cx="583.2" cy="478.2" r="9"/><text class="tl" x="567.2" y="486.2" text-anchor="end">Loganville</text></g>
+<g class="pin m" data-city="social-circle" tabindex="0" role="button" aria-label="Social Circle"><circle class="hit" cx="698.5" cy="622.4" r="26"/><circle class="halo" cx="698.5" cy="622.4" r="20"/><circle class="dot" cx="698.5" cy="622.4" r="9"/><text class="tl" x="714.5" y="630.4" text-anchor="start">Social Circle</text></g>
+<g class="pin m" data-city="good-hope" tabindex="0" role="button" aria-label="Good Hope"><circle class="hit" cx="767.7" cy="515.9" r="26"/><circle class="halo" cx="767.7" cy="515.9" r="20"/><circle class="dot" cx="767.7" cy="515.9" r="9"/><text class="tl" x="783.7" y="523.9" text-anchor="start">Good Hope</text></g>
+<g class="pin m" data-city="winder" tabindex="0" role="button" aria-label="Winder"><circle class="hit" cx="696.1" cy="352.9" r="26"/><circle class="halo" cx="696.1" cy="352.9" r="20"/><circle class="dot" cx="696.1" cy="352.9" r="9"/><text class="tl" x="712.1" y="360.9" text-anchor="start">Winder</text></g>
+<g class="pin m" data-city="bethlehem" tabindex="0" role="button" aria-label="Bethlehem"><circle class="hit" cx="702.7" cy="399.6" r="26"/><circle class="halo" cx="702.7" cy="399.6" r="20"/><circle class="dot" cx="702.7" cy="399.6" r="9"/><text class="tl" x="718.7" y="407.6" text-anchor="start">Bethlehem</text></g>
+<g class="pin m" data-city="between" tabindex="0" role="button" aria-label="Between"><circle class="hit" cx="639.1" cy="494.9" r="26"/><circle class="halo" cx="639.1" cy="494.9" r="20"/><circle class="dot" cx="639.1" cy="494.9" r="9"/><text class="tl" x="639.1" y="476.9" text-anchor="middle">Between</text></g>
+<g class="pin m" data-city="walnut-grove" tabindex="0" role="button" aria-label="Walnut Grove"><circle class="hit" cx="611.1" cy="550.4" r="26"/><circle class="halo" cx="611.1" cy="550.4" r="20"/><circle class="dot" cx="611.1" cy="550.4" r="9"/><text class="tl" x="595.1" y="558.4" text-anchor="end">Walnut Grove</text></g>
+<g class="pin m" data-city="oxford" tabindex="0" role="button" aria-label="Oxford"><circle class="hit" cx="599.8" cy="642.5" r="26"/><circle class="halo" cx="599.8" cy="642.5" r="20"/><circle class="dot" cx="599.8" cy="642.5" r="9"/><text class="tl" x="583.8" y="628.5" text-anchor="end">Oxford</text></g>
+<g class="pin n" data-city="acworth" tabindex="0" role="button" aria-label="Acworth"><circle class="hit" cx="83.8" cy="301.2" r="26"/><circle class="halo" cx="83.8" cy="301.2" r="20"/><circle class="dot" cx="83.8" cy="301.2" r="9"/><text class="tl" x="99.8" y="297.2" text-anchor="start">Acworth</text></g>
+<g class="pin n" data-city="kennesaw" tabindex="0" role="button" aria-label="Kennesaw"><circle class="hit" cx="119.1" cy="332.0" r="26"/><circle class="halo" cx="119.1" cy="332.0" r="20"/><circle class="dot" cx="119.1" cy="332.0" r="9"/><text class="tl" x="135.1" y="344.0" text-anchor="start">Kennesaw</text></g>
+<g class="pin n" data-city="woodstock" tabindex="0" role="button" aria-label="Woodstock"><circle class="hit" cx="181.0" cy="271.2" r="26"/><circle class="halo" cx="181.0" cy="271.2" r="20"/><circle class="dot" cx="181.0" cy="271.2" r="9"/><text class="tl" x="197.0" y="279.2" text-anchor="start">Woodstock</text></g>
+<g class="pin n" data-city="roswell" tabindex="0" role="button" aria-label="Roswell"><circle class="hit" cx="289.3" cy="319.6" r="26"/><circle class="halo" cx="289.3" cy="319.6" r="20"/><circle class="dot" cx="289.3" cy="319.6" r="9"/><text class="tl" x="289.3" y="359.6" text-anchor="middle">Roswell</text></g>
+<g class="pin n" data-city="alpharetta" tabindex="0" role="button" aria-label="Alpharetta"><circle class="hit" cx="349.4" cy="293.7" r="26"/><circle class="halo" cx="349.4" cy="293.7" r="20"/><circle class="dot" cx="349.4" cy="293.7" r="9"/><text class="tl" x="365.4" y="301.7" text-anchor="start">Alpharetta</text></g>
+<g class="pin n" data-city="cumming" tabindex="0" role="button" aria-label="Cumming"><circle class="hit" cx="426.2" cy="189.1" r="26"/><circle class="halo" cx="426.2" cy="189.1" r="20"/><circle class="dot" cx="426.2" cy="189.1" r="9"/><text class="tl" x="442.2" y="197.1" text-anchor="start">Cumming</text></g>
+<text class="fine" x="886" y="686" text-anchor="end">Schematic map · locations approximate</text>
+</svg>
+   <div class="mapcap" id="mapcap" aria-live="polite" data-default="Tap or hover a town to highlight it on the map.">Tap or hover a town to highlight it on the map.</div>
+<div class="legend"><span><i class="home"></i>Monroe, home base</span><span><i class="m"></i>Monroe-area towns</span><span><i class="n"></i>North Metro</span><span><i class="ng"></i>Northern GA</span><span><i class="hw"></i>I-75 · GA-400 · I-85</span><span><i class="i20"></i>I-20, southern edge</span></div>
+  </div>
  </div>
 </section>
 
@@ -392,10 +470,29 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
   <div class="cols">
    <div><img class="logo" src="../assets/logo.png" alt="Superior Roofing Company of Georgia"><p>Veteran- and family-owned since 1990.<br>The Roofer Georgia Families Call for Life.</p></div>
    <div><h4>Services</h4><ul><li>Roof Replacement</li><li>Roof Repair</li><li>Shingle Roofs</li><li>Metal Roofs</li><li>Slate Roof Repair</li><li>Flat &amp; TPO Roofs</li><li>Gutters</li></ul></div>
-   <div><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#reviews">Reviews</a></li><li></li><li><a href="#faq">FAQ</a></li><li><a href="#estimate">Contact</a></li></ul></div>
+   <div><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#reviews">Reviews</a></li><li><a href="../north-georgia/">Northern Georgia</a></li><li><a href="#faq">FAQ</a></li><li><a href="#estimate">Contact</a></li></ul></div>
    <div><h4>Contact</h4><ul><li><a href="tel:+17705044652">770-504-4652</a></li><li>315 Nunnally Ridge Ct<br>Monroe, GA 30655</li><li>Chat, call or text 24/7</li></ul></div>
   </div>
   <div class="legal"><span>© Superior Roofing Company of Georgia, Inc.</span><span>Design mockup · Option A</span></div>
  </div>
 </footer>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#"],button');if(!a)return;var t=(a.textContent||'').toLowerCase();if(t.indexOf('chat')>-1||t.indexOf('ai assistant')>-1){e.preventDefault();if(window.webchatAPI&&window.webchatAPI.fillMessage){window.webchatAPI.fillMessage('Hi, I have a question about my roof');}}});</script><script src="https://cdn.apigateway.co/review-widget-client..prod/sdk.js" defer></script><script src="https://cdn.apigateway.co/webchat-client..prod/sdk.js" data-widget-id="d06bf742-d3b7-11f1-a856-9a98a11ff75b" defer></script></body></html>
+<script>(function(){
+var T='Roof replacement, repair, metal, slate and flat roofs for homeowners in ';
+var C={'monroe':['Monroe','Our home base: 315 Nunnally Ridge Ct, Monroe, GA 30655. Call 770-504-4652 any time.'],'northern-ga':['Northern GA','Homeowners across Northern Georgia: call 770-504-4652 and tell us where you are. We will talk through your roof and set up a free estimate.']};
+[['loganville','Loganville'],['social-circle','Social Circle'],['good-hope','Good Hope'],['winder','Winder'],['bethlehem','Bethlehem'],['between','Between'],['walnut-grove','Walnut Grove'],['oxford','Oxford'],['acworth','Acworth'],['kennesaw','Kennesaw'],['woodstock','Woodstock'],['roswell','Roswell'],['alpharetta','Alpharetta'],['cumming','Cumming']].forEach(function(c){C[c[0]]=[c[1],T+c[1]+'. Call 770-504-4652 or request a free estimate.']});
+var cap=document.getElementById('mapcap'),rich=cap&&cap.hasAttribute('data-rich'),sel=null;
+var DEF=cap?cap.getAttribute('data-default'):'';
+var els=[].slice.call(document.querySelectorAll('[data-city]'));
+function hl(id){els.forEach(function(e){e.classList.toggle('active',e.getAttribute('data-city')===id)});
+ if(!cap)return;if(!id||!C[id]){cap.innerHTML=DEF;return}
+ var h='<b>'+C[id][0]+'</b>'+C[id][1];
+ if(rich)h+='<div class="acts"><a class="btn btn-red" href="tel:+17705044652">Call 770-504-4652</a><a class="btn btn-dark" href="#estimate">Free roof estimate</a></div>';
+ cap.innerHTML=h}
+els.forEach(function(e){var id=e.getAttribute('data-city');
+ e.addEventListener('mouseenter',function(){hl(id)});e.addEventListener('mouseleave',function(){hl(sel)});
+ e.addEventListener('focus',function(){hl(id)});e.addEventListener('blur',function(){hl(sel)});
+ e.addEventListener('click',function(ev){ev.preventDefault();sel=(sel===id&&!rich)?null:id;hl(sel)});
+ e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();e.dispatchEvent(new Event('click'))}})});
+[].slice.call(document.querySelectorAll('[data-go]')).forEach(function(a){a.addEventListener('click',function(){sel=a.getAttribute('data-go');hl(sel)})});
+var h=(location.hash||'').slice(1);if(C[h]){sel=h}
+hl(sel)})();</script><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#"],button');if(!a)return;var t=(a.textContent||'').toLowerCase();if(t.indexOf('chat')>-1||t.indexOf('ai assistant')>-1){e.preventDefault();if(window.webchatAPI&&window.webchatAPI.fillMessage){window.webchatAPI.fillMessage('Hi, I have a question about my roof');}}});</script><script src="https://cdn.apigateway.co/review-widget-client..prod/sdk.js" defer></script><script src="https://cdn.apigateway.co/webchat-client..prod/sdk.js" data-widget-id="d06bf742-d3b7-11f1-a856-9a98a11ff75b" defer></script></body></html>
