@@ -248,6 +248,31 @@ a.badge:hover strong{text-decoration:underline}
 .homelink{margin-top:26px;color:var(--ink2);font-weight:600}.homelink a{color:var(--red);text-decoration:underline}
 @media(max-width:1020px){.ngc{grid-template-columns:1fr;gap:34px}.band.two .badges{grid-template-columns:repeat(2,1fr)}.band.two .badge:nth-child(n){border-top:1px solid rgba(255,255,255,.12)}.band.two .badge:nth-child(-n+2){border-top:0}.band.two .badge:nth-child(odd){border-left:0}.band.two .badge:nth-child(even){border-left:1px solid rgba(255,255,255,.12)}}
 @media(max-width:680px){.cities{grid-template-columns:1fr 1fr}.stats{gap:24px}.stats .big{font-size:44px}}
+
+/* dec18 additions */
+.wx{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 26px rgba(60,40,20,.08);padding:20px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.wx .ico{width:64px;height:64px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:32px;line-height:1}
+.wx .loc{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:6px}
+.wx .now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.wx .temp{font-family:var(--serif);font-size:38px;font-weight:700;line-height:1;color:var(--ink)}
+.wx .cond{font-weight:600;color:var(--ink2)}
+.wx .meta{font-size:15px;color:var(--ink2);margin-top:4px}
+.wx .cta{display:flex;flex-direction:column;gap:8px;align-items:flex-end;text-align:right}
+.wx .cta small{font-size:14px;color:var(--ink2)}
+.wx .cta .btn{padding:11px 18px;font-size:15.5px}
+.ins{background:var(--cream)}
+.ins .top{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.ins .pts{display:grid;gap:14px;margin-top:20px}
+.ins .pts li{display:flex;gap:12px;align-items:flex-start}.ins .pts li svg{color:var(--red);flex:none;margin-top:4px}
+.ins .qa{display:grid;gap:14px}
+.ins .qa .q{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:8px;padding:20px 24px}
+.ins .qa h3{font-size:20px;margin-bottom:8px}.ins .qa p{color:var(--ink2);font-size:16.5px}
+.ins .fine{font-size:14px;color:var(--ink2);margin-top:18px;font-style:normal}
+.gmcap{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:6px;padding:12px 16px;font-size:15.5px;color:var(--ink2)}
+.gmcap b{color:var(--ink)}
+.rel{margin-top:26px;font-style:italic;color:#f1ece4;font-size:clamp(18px,1.8vw,21px)}
+.rel cite{display:block;font-style:normal;font-size:15px;margin-top:8px;color:#d3cdc3;font-weight:600}
+@media(max-width:900px){.wx{grid-template-columns:auto 1fr}.wx .cta{grid-column:1/-1;align-items:flex-start;text-align:left}.ins .top{grid-template-columns:1fr;gap:30px}}
 </style><link rel="icon" href="../assets/mark.png"></head>
 <body>
 <div class="mock"><b>Northern Georgia</b> · North Metro landing page · Design mockup for Superior Roofing Company of Georgia — not a live page</div>
@@ -264,9 +289,9 @@ a.badge:hover strong{text-decoration:underline}
  <div class="wrap">
   <span class="eyebrow"><i></i>North Metro &amp; Northern Georgia</span>
   <h1>Honest roofing for North Metro and Northern Georgia homeowners.</h1>
-  <p class="lead">From Kennesaw and Acworth to Alpharetta, Cumming and beyond, Superior Roofing Company of Georgia brings you honest answers about your roof, a crew that shows up when we say we will, and work we stand behind.</p>
+  <p class="lead">From Kennesaw, Marietta and Acworth to Roswell, Alpharetta, Brookhaven, Cumming and beyond, Superior Roofing Company of Georgia brings you honest answers about your roof, a crew that shows up when we say we will, and work we stand behind.</p>
   <div class="ctas"><a class="btn btn-red" href="tel:+17705044652"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.4.55 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.3.55 3.4a1 1 0 01-.25 1z"/></svg> Call 770-504-4652</a><a class="btn btn-line" href="#estimate">Request a Free Roof Estimate</a></div>
-  <div class="cityrow"><a href="#areas" data-go="kennesaw">Kennesaw</a><a href="#areas" data-go="woodstock">Woodstock</a><a href="#areas" data-go="roswell">Roswell</a><a href="#areas" data-go="alpharetta">Alpharetta</a><a href="#areas" data-go="cumming">Cumming</a><a href="#areas" data-go="acworth">Acworth</a><a href="#areas" data-go="northern-ga">Northern GA</a></div>
+  <div class="cityrow"><a href="#areas" data-go="kennesaw">Kennesaw</a><a href="#areas" data-go="woodstock">Woodstock</a><a href="#areas" data-go="roswell">Roswell</a><a href="#areas" data-go="alpharetta">Alpharetta</a><a href="#areas" data-go="cumming">Cumming</a><a href="#areas" data-go="acworth">Acworth</a><a href="#areas" data-go="marietta">Marietta</a><a href="#areas" data-go="brookhaven">Brookhaven</a><a href="#areas" data-go="northern-ga">Northern GA</a></div>
   <small>Based in Monroe, GA · Veteran- and family-owned since 1990</small>
  </div>
 </section>
@@ -285,10 +310,10 @@ a.badge:hover strong{text-decoration:underline}
 
 <section id="areas">
  <div class="wrap">
-  <div class="head"><span class="eyebrow">Service map</span><h2>Your North Metro and Northern Georgia roofer.</h2><p>Pick your city, or tap a pin on the map. We're based in Monroe and serve homeowners across the North Metro and Northern Georgia. Don't see your town? Call us. We likely serve your area.</p></div>
+  <div class="head"><span class="eyebrow">Service map</span><h2>Your North Metro and Northern Georgia roofer.</h2><p>Pick your city, or tap a pin on the map. We're based in Monroe and serve homeowners across the North Metro, including Marietta and Brookhaven, and Northern Georgia. Don't see your town? Call us. We likely serve your area.</p></div>
   <div class="ngc">
    <div>
-    <div class="cities"><button type="button" class="ccard" data-city="kennesaw"><b>Kennesaw</b><span>Free roof estimates</span></button><button type="button" class="ccard" data-city="woodstock"><b>Woodstock</b><span>Free roof estimates</span></button><button type="button" class="ccard" data-city="roswell"><b>Roswell</b><span>Free roof estimates</span></button><button type="button" class="ccard" data-city="alpharetta"><b>Alpharetta</b><span>Free roof estimates</span></button><button type="button" class="ccard" data-city="cumming"><b>Cumming</b><span>Free roof estimates</span></button><button type="button" class="ccard" data-city="acworth"><b>Acworth</b><span>Free roof estimates</span></button><button type="button" class="ccard wide" data-city="northern-ga"><b>Northern GA</b><span>Call us with your address</span></button></div>
+    <div class="cities"><button type="button" class="ccard" data-city="kennesaw"><b>Kennesaw</b><span>Free roof estimates</span></button><button type="button" class="ccard" data-city="woodstock"><b>Woodstock</b><span>Free roof estimates</span></button><button type="button" class="ccard" data-city="roswell"><b>Roswell</b><span>Free roof estimates</span></button><button type="button" class="ccard" data-city="alpharetta"><b>Alpharetta</b><span>Free roof estimates</span></button><button type="button" class="ccard" data-city="cumming"><b>Cumming</b><span>Free roof estimates</span></button><button type="button" class="ccard" data-city="acworth"><b>Acworth</b><span>Free roof estimates</span></button><button type="button" class="ccard" data-city="marietta"><b>Marietta</b><span>Free roof estimates</span></button><button type="button" class="ccard" data-city="brookhaven"><b>Brookhaven</b><span>Free roof estimates</span></button><button type="button" class="ccard wide" data-city="northern-ga"><b>Northern GA</b><span>Call us with your address</span></button></div>
     <div class="mapcap" id="mapcap" data-rich aria-live="polite" data-default="Select a city or a pin on the map to see how we can help." style="margin-top:20px">Select a city or a pin on the map to see how we can help.</div>
     <p class="homelink">Looking for Monroe and our surrounding towns? <a href="../option-a/#areas">See the main homepage</a>.</p>
    </div>
@@ -324,6 +349,8 @@ a.badge:hover strong{text-decoration:underline}
 <g class="pin n" data-city="roswell" tabindex="0" role="button" aria-label="Roswell"><circle class="hit" cx="289.3" cy="319.6" r="26"/><circle class="halo" cx="289.3" cy="319.6" r="20"/><circle class="dot" cx="289.3" cy="319.6" r="9"/><text class="tl" x="289.3" y="359.6" text-anchor="middle">Roswell</text></g>
 <g class="pin n" data-city="alpharetta" tabindex="0" role="button" aria-label="Alpharetta"><circle class="hit" cx="349.4" cy="293.7" r="26"/><circle class="halo" cx="349.4" cy="293.7" r="20"/><circle class="dot" cx="349.4" cy="293.7" r="9"/><text class="tl" x="365.4" y="301.7" text-anchor="start">Alpharetta</text></g>
 <g class="pin n" data-city="cumming" tabindex="0" role="button" aria-label="Cumming"><circle class="hit" cx="426.2" cy="189.1" r="26"/><circle class="halo" cx="426.2" cy="189.1" r="20"/><circle class="dot" cx="426.2" cy="189.1" r="9"/><text class="tl" x="442.2" y="197.1" text-anchor="start">Cumming</text></g>
+<g class="pin n" data-city="marietta" tabindex="0" role="button" aria-label="Marietta"><circle class="hit" cx="161.3" cy="387.0" r="26"/><circle class="halo" cx="161.3" cy="387.0" r="20"/><circle class="dot" cx="161.3" cy="387.0" r="9"/><text class="tl" x="145.3" y="395.0" text-anchor="end">Marietta</text></g>
+<g class="pin n" data-city="brookhaven" tabindex="0" role="button" aria-label="Brookhaven"><circle class="hit" cx="298.9" cy="455.1" r="26"/><circle class="halo" cx="298.9" cy="455.1" r="20"/><circle class="dot" cx="298.9" cy="455.1" r="9"/><text class="tl" x="314.9" y="463.1" text-anchor="start">Brookhaven</text></g>
 <text class="fine" x="886" y="686" text-anchor="end">Schematic map · locations approximate</text>
 </svg>
 <div class="legend"><span><i class="home"></i>Monroe, home base</span><span><i class="m"></i>Monroe-area towns</span><span><i class="n"></i>North Metro</span><span><i class="ng"></i>Northern GA</span><span><i class="hw"></i>I-75 · GA-400 · I-85</span><span><i class="i20"></i>I-20, southern edge</span></div>
@@ -332,6 +359,18 @@ a.badge:hover strong{text-decoration:underline}
  </div>
 </section>
 
+<div class="wrap">
+ <div class="wx" id="weather" data-lat="33.9526" data-lon="-84.5499" data-loc="North Metro, GA">
+   <div class="ico" id="wx-ico" aria-hidden="true">&#9729;&#65039;</div>
+   <div>
+    <span class="loc">Local weather &middot; <span id="wx-loc">North Metro, GA</span></span>
+    <div class="now"><span class="temp" id="wx-temp">&ndash;&ndash;&deg;</span><span class="cond" id="wx-cond">Loading current conditions&hellip;</span></div>
+    <div class="meta" id="wx-meta">Live conditions from Open-Meteo</div>
+   </div>
+   <div class="cta"><small>Storm roll through recently?</small><a class="btn btn-dark" href="#estimate">Request a storm inspection</a></div>
+  </div>
+</div>
+
 <section id="services" class="alt">
  <div class="wrap">
   <div class="head"><span class="eyebrow">Roofing services</span><h2>Roofing done the right way, wherever you live.</h2><p>Start with a repair, or let us walk you through a full replacement.</p></div>
@@ -339,10 +378,23 @@ a.badge:hover strong{text-decoration:underline}
  </div>
 </section>
 
+<section id="grand-manor">
+ <div class="wrap intro">
+  <div class="photo-frame"><img src="../assets/jose-4.jpg" alt="Aerial view of a CertainTeed Grand Manor shingle roof installation"></div>
+  <div>
+   <span class="eyebrow">Featured project</span>
+   <h2>CertainTeed Grand Manor shingle installation.</h2>
+   <p style="color:var(--ink2)">One of our largest residential shingle roofs, completed in two days. It's the kind of work our crews are known for, done with CertainTeed shingles exclusively.</p>
+   <a class="btn btn-red" href="#estimate">Get your free estimate</a>
+  </div>
+ </div>
+</section>
+
 <section class="fcl" id="families">
  <div class="wrap">
   <h2>Families Call for Life.</h2>
   <p>To us, every job is the start of a relationship. We tell you the truth about your roof, show up when we say we will, and stick around for the next one: your second roof, your parents' roof, your neighbors' roofs.</p>
+  <p class="rel">&ldquo;Do what you say you're going to do, when you say you're going to do it. When there's a problem, and there will be, take care of it immediately. If you focus on the relationship, the rest will follow.&rdquo;<cite>Our philosophy at Superior Roofing: relationships over quick sales, and standing behind every roof.</cite></p>
  </div>
 </section>
 
@@ -352,7 +404,7 @@ a.badge:hover strong{text-decoration:underline}
   <div>
    <span class="eyebrow">CertainTeed roofing</span>
    <h2>CertainTeed ShingleMaster&trade; PREMIER since 2012.</h2>
-   <p style="color:var(--ink2)">CertainTeed lists Superior Roofing Company of Georgia at 4.97 out of 5 from 746 customer reviews, and we're Georgia's only CertainTeed Diamond Award winner for 2025.</p>
+   <p style="color:var(--ink2)">We install CertainTeed shingles exclusively. CertainTeed lists Superior Roofing Company of Georgia at 4.97 out of 5 from 746 customer reviews, several hundred more than any other contractor in Georgia, and we're Georgia's only CertainTeed Diamond Award winner for 2025.</p>
    <ul>
     <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Shingles built for beauty and performance: Landmark, Landmark Pro, Belmont and Grand Manor</span></li>
     <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Roofs installed by a crew CertainTeed credentials and recognizes for service</span></li>
@@ -362,6 +414,28 @@ a.badge:hover strong{text-decoration:underline}
   </div>
  </div>
 </section>
+
+<section id="insurance" class="ins">
+ <div class="wrap">
+  <div class="ins top">
+   <div>
+    <span class="eyebrow">Insurance claims &amp; storm damage</span>
+    <h2>Help with your roof insurance claim, from inspection to repair.</h2>
+    <p style="color:var(--ink2)">Storm damage is stressful, and the paperwork can be too. We inspect your roof, document what we find, and help you understand your options, so you can work through your claim with clear information.</p>
+    <ul class="pts">
+     <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Roof inspections after wind, hail and storm damage</span></li>
+     <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Photo documentation of what we find on your roof</span></li>
+     <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Experience helping USAA members, military families and veterans</span></li>
+     <li><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Honest answers: repair, replace, or no work needed</span></li>
+    </ul>
+    <p style="margin-top:22px"><a class="btn btn-red" href="#estimate">Request a storm inspection</a></p>
+    <p class="fine">Superior Roofing Company of Georgia is an independent roofing contractor and is not affiliated with or endorsed by USAA or any insurance carrier.</p>
+   </div>
+   <div class="qa"><div class="q"><h3>Do you help with homeowners insurance claims?</h3><p>Yes. If a storm, wind or hail may have damaged your roof, we'll inspect it, document what we find with photos, and walk you through what the damage means for your claim. We tell you the truth about your roof, whether that's a repair, a replacement, or no work needed.</p></div><div class="q"><h3>Do you work with USAA members?</h3><p>Yes. We work with USAA members and other homeowners on roof inspections and storm-damage claims, and we're proud to be veteran- and family-owned. Superior Roofing is an independent contractor and is not affiliated with or endorsed by USAA.</p></div><div class="q"><h3>What should I do after a storm?</h3><p>Stay safe and off the roof. Call us at 770-504-4652 and we'll schedule an inspection, check for damage you can't see from the ground, and explain your options.</p></div></div>
+  </div>
+ </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you help with homeowners insurance claims?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If a storm, wind or hail may have damaged your roof, we'll inspect it, document what we find with photos, and walk you through what the damage means for your claim. We tell you the truth about your roof, whether that's a repair, a replacement, or no work needed."}}, {"@type": "Question", "name": "Do you work with USAA members?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We work with USAA members and other homeowners on roof inspections and storm-damage claims, and we're proud to be veteran- and family-owned. Superior Roofing is an independent contractor and is not affiliated with or endorsed by USAA."}}, {"@type": "Question", "name": "What should I do after a storm?", "acceptedAnswer": {"@type": "Answer", "text": "Stay safe and off the roof. Call us at 770-504-4652 and we'll schedule an inspection, check for damage you can't see from the ground, and explain your options."}}]}</script>
 
 <section id="reviews" class="alt">
  <div class="wrap">
@@ -403,9 +477,25 @@ a.badge:hover strong{text-decoration:underline}
  </div>
 </footer>
 <script>(function(){
+var w=document.getElementById('weather');if(!w)return;
+var codes={0:['Clear sky','\u2600\uFE0F'],1:['Mainly clear','\uD83C\uDF24\uFE0F'],2:['Partly cloudy','\u26C5'],3:['Overcast','\u2601\uFE0F'],45:['Fog','\uD83C\uDF2B\uFE0F'],48:['Freezing fog','\uD83C\uDF2B\uFE0F'],51:['Light drizzle','\uD83C\uDF26\uFE0F'],53:['Drizzle','\uD83C\uDF26\uFE0F'],55:['Heavy drizzle','\uD83C\uDF27\uFE0F'],56:['Freezing drizzle','\uD83C\uDF27\uFE0F'],57:['Freezing drizzle','\uD83C\uDF27\uFE0F'],61:['Light rain','\uD83C\uDF26\uFE0F'],63:['Rain','\uD83C\uDF27\uFE0F'],65:['Heavy rain','\uD83C\uDF27\uFE0F'],66:['Freezing rain','\uD83C\uDF27\uFE0F'],67:['Freezing rain','\uD83C\uDF27\uFE0F'],71:['Light snow','\uD83C\uDF28\uFE0F'],73:['Snow','\uD83C\uDF28\uFE0F'],75:['Heavy snow','\uD83C\uDF28\uFE0F'],77:['Snow grains','\uD83C\uDF28\uFE0F'],80:['Rain showers','\uD83C\uDF26\uFE0F'],81:['Rain showers','\uD83C\uDF27\uFE0F'],82:['Heavy showers','\u26C8\uFE0F'],85:['Snow showers','\uD83C\uDF28\uFE0F'],86:['Snow showers','\uD83C\uDF28\uFE0F'],95:['Thunderstorm','\u26C8\uFE0F'],96:['Thunderstorm with hail','\u26C8\uFE0F'],99:['Thunderstorm with hail','\u26C8\uFE0F']};
+function fallback(){document.getElementById('wx-cond').textContent='Live weather is unavailable right now.';document.getElementById('wx-meta').textContent='Call 770-504-4652 if a storm may have damaged your roof.';}
+var u='https://api.open-meteo.com/v1/forecast?latitude='+w.getAttribute('data-lat')+'&longitude='+w.getAttribute('data-lon')+'&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York';
+var ctl=('AbortController' in window)?new AbortController():null;var to=setTimeout(function(){if(ctl)ctl.abort()},8000);
+fetch(u,ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(d){
+ clearTimeout(to);var c=d&&d.current;if(!c||c.temperature_2m==null)throw new Error('nodata');
+ var k=codes[c.weather_code]||['Current conditions',''];
+ document.getElementById('wx-temp').textContent=Math.round(c.temperature_2m)+'\u00B0F';
+ document.getElementById('wx-cond').textContent=k[0];if(k[1])document.getElementById('wx-ico').textContent=k[1];
+ var m='Wind '+Math.round(c.wind_speed_10m)+' mph';if(c.wind_gusts_10m!=null)m+=' \u00B7 gusts '+Math.round(c.wind_gusts_10m)+' mph';
+ var t=(c.time||'').split('T')[1];if(t)m+=' \u00B7 updated '+t+' ET';
+ document.getElementById('wx-meta').textContent=m;
+}).catch(function(){clearTimeout(to);fallback()});
+})();</script>
+<script>(function(){
 var T='Roof replacement, repair, metal roofs, slate repair, metal roof coatings and flat roofs for homeowners in ';
 var C={'monroe':['Monroe','Our home base: 315 Nunnally Ridge Ct, Monroe, GA 30655. Call 770-504-4652 any time.'],'northern-ga':['Northern GA','Homeowners across Northern Georgia: call 770-504-4652 and tell us where you are. We will talk through your roof and set up a free estimate.']};
-[['loganville','Loganville'],['social-circle','Social Circle'],['good-hope','Good Hope'],['winder','Winder'],['bethlehem','Bethlehem'],['between','Between'],['walnut-grove','Walnut Grove'],['oxford','Oxford'],['acworth','Acworth'],['kennesaw','Kennesaw'],['woodstock','Woodstock'],['roswell','Roswell'],['alpharetta','Alpharetta'],['cumming','Cumming']].forEach(function(c){C[c[0]]=[c[1],T+c[1]+'. Call 770-504-4652 or request a free estimate.']});
+[['loganville','Loganville'],['social-circle','Social Circle'],['good-hope','Good Hope'],['winder','Winder'],['bethlehem','Bethlehem'],['between','Between'],['walnut-grove','Walnut Grove'],['oxford','Oxford'],['acworth','Acworth'],['kennesaw','Kennesaw'],['woodstock','Woodstock'],['roswell','Roswell'],['alpharetta','Alpharetta'],['cumming','Cumming'],['marietta','Marietta'],['brookhaven','Brookhaven']].forEach(function(c){C[c[0]]=[c[1],T+c[1]+'. Call 770-504-4652 or request a free estimate.']});
 var cap=document.getElementById('mapcap'),rich=cap&&cap.hasAttribute('data-rich'),sel=null;
 var DEF=cap?cap.getAttribute('data-default'):'';
 var els=[].slice.call(document.querySelectorAll('[data-city]'));
