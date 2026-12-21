@@ -193,7 +193,7 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
 .smap{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(60,40,20,.12);overflow:hidden;background:#fffdf9}
 .smap text{font-family:var(--sans)}
 .smap .zone,.smap .hw,.smap .i20,.smap .i20t,.smap .hwchip,.smap .fine,.smap .ngl,.smap .ngs{pointer-events:none}
-.smap .zone{fill:rgba(193,29,66,.05);stroke:rgba(193,29,66,.35);stroke-width:2.5;stroke-dasharray:9 7}
+.smap .zone{fill:rgba(193,29,66,.10);stroke:rgba(193,29,66,.5);stroke-width:2.5;stroke-dasharray:9 7}
 .smap .hw{fill:none;stroke:#cfc6b6;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .smap .i20{fill:none;stroke:#2d2e32;stroke-width:5;stroke-dasharray:16 9;stroke-linecap:butt}
 .smap .i20t{font-size:20px;font-weight:700;fill:#7a7266}
@@ -204,7 +204,7 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
 .smap .hit{fill:transparent}
 .smap .halo{fill:rgba(193,29,66,.18);opacity:0;transition:opacity .15s}
 .smap .dot{stroke:#fff;stroke-width:3;transition:transform .18s,fill .18s;transform-box:fill-box;transform-origin:center}
-.smap .pin.m .dot{fill:#2d2e32}.smap .pin.n .dot{fill:#C11D42}.smap .pin.home .dot{fill:#C11D42;stroke:#fff}
+.smap .pin.m .dot{fill:#C11D42}.smap .pin.n .dot{fill:#C11D42}.smap .pin.home .dot{fill:#C11D42;stroke:#fff}
 .smap .ring{fill:rgba(193,29,66,.16)}
 .smap .pin.active .halo{opacity:1}.smap .pin.active .dot{transform:scale(1.6);fill:#C11D42}.smap .pin.active .tl{fill:#C11D42}
 .smap .pin:focus-visible .halo{opacity:1}
@@ -218,7 +218,7 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14.5px;font-weight:600;color:var(--ink2)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:50%}
-.legend i.home{background:#C11D42;box-shadow:0 0 0 4px rgba(193,29,66,.2)}.legend i.m{background:#2d2e32}.legend i.n{background:#C11D42}
+.legend i.home{background:#C11D42;box-shadow:0 0 0 4px rgba(193,29,66,.2)}.legend i.m{background:#C11D42}.legend i.n{background:#C11D42}
 .legend i.ng{border-radius:3px;background:repeating-linear-gradient(-45deg,rgba(193,29,66,.5) 0 2px,transparent 2px 5px);border:1px dashed #C11D42}
 .legend i.hw{border-radius:3px;width:20px;height:6px;background:#cfc6b6}.legend i.i20{border-radius:0;width:20px;height:0;border-top:4px dashed #2d2e32;background:none}
 .grp{margin-top:24px}.grp h3{font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:2px}
@@ -253,15 +253,44 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
 .rel{margin-top:26px;font-style:italic;color:#f1ece4;font-size:clamp(18px,1.8vw,21px)}
 .rel cite{display:block;font-style:normal;font-size:15px;margin-top:8px;color:#d3cdc3;font-weight:600}
 @media(max-width:900px){.wx{grid-template-columns:auto 1fr}.wx .cta{grid-column:1/-1;align-items:flex-start;text-align:left}.ins .top{grid-template-columns:1fr;gap:30px}}
-</style><link rel="icon" href="../assets/mark.png"></head>
+.mapcap .acts{gap:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:flex-start}
+</style><link rel="icon" href="../assets/mark.png">
+<style id="mobilemenu">/*mobilemenu-narrow*/
+.menu-toggle{display:none;width:46px;height:46px;border:2px solid var(--ink);border-radius:6px;background:#fff;cursor:pointer;padding:0;align-items:center;justify-content:center;flex:none}
+.menu-toggle span,.menu-toggle span:before,.menu-toggle span:after{display:block;width:22px;height:3px;background:var(--ink);border-radius:2px;position:relative;transition:.2s}
+.menu-toggle span:before,.menu-toggle span:after{content:"";position:absolute;left:0}
+.menu-toggle span:before{top:-7px}.menu-toggle span:after{top:7px}
+.menu-toggle[aria-expanded="true"] span{background:transparent}
+.menu-toggle[aria-expanded="true"] span:before{top:0;transform:rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:after{top:0;transform:rotate(-45deg)}
+.menu-toggle:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mmenu{display:none}
+@media(max-width:1020px){
+ .menu-toggle{display:inline-flex}
+ .mmenu{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(0,0,0,.14);padding:8px 28px 22px;max-height:calc(100vh - 80px);overflow-y:auto}
+ .mmenu[hidden]{display:none}
+ .mmenu ul{list-style:none;margin:0;padding:0}
+ .mmenu li a.ml{display:block;padding:14px 4px;font-weight:600;font-size:18px;border-bottom:1px solid var(--line);color:var(--ink)}
+ .mmenu li a.ml:hover,.mmenu li a.ml:focus-visible{color:var(--red)}
+ .mmenu .mcta{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+ .mmenu .mcta .btn{flex:1 1 150px;justify-content:center}
+ header.nav{position:sticky}
+}
+@media(max-width:680px){.mmenu{padding:6px 20px 20px}.menu-toggle{width:44px;height:44px}}
+@media(max-width:480px){header.nav .wrap{gap:10px}.nav-cta .btn{white-space:nowrap;padding:10px 12px;font-size:14.5px}header.nav img.logo{height:38px}.menu-toggle{width:42px;height:42px}}
+</style>
+</head>
 <body>
 <div class="mock"><b>Option A</b> · Trust-first classic · Homepage design mockup for Superior Roofing Company of Georgia — not a live page</div>
 <div class="util"><div class="wrap"><span class="hide-m">Veteran- and family-owned since 1990 · Free estimates</span><span>Call us today: <a href="tel:+17705044652">770-504-4652</a></span></div></div>
 <header class="nav"><div class="wrap">
  <a href="#top"><img class="logo" src="../assets/logo-light.png" alt="Superior Roofing Company of Georgia, Inc."></a>
- <nav class="links"><a href="#services">Services</a><a href="../certainteed/">CertainTeed</a><a href="#reviews">Reviews</a><a href="#areas">Areas We Serve</a><a href="#faq">FAQ</a></nav>
+ <nav class="links"><a href="#services">Services</a><a href="../certainteed/">CertainTeed</a><a href="#reviews">Reviews</a><a href="../service-areas/">Areas We Serve</a><a href="#faq">FAQ</a></nav>
+ <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true"></span></button>
  <div class="nav-cta"><a class="btn btn-dark" href="tel:+17705044652"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.4.55 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.3.55 3.4a1 1 0 01-.25 1z"/></svg> 770-504-4652</a><a class="btn btn-red" href="#estimate">Free Estimate</a></div>
-</div></header>
+</div><nav class="mmenu" id="mobile-menu" aria-label="Mobile menu" hidden><ul><li><a class="ml" href="#top">Home</a></li><li><a class="ml" href="#services">Services</a></li><li><a class="ml" href="../certainteed/">CertainTeed</a></li><li><a class="ml" href="../service-areas/">Service Areas</a></li><li><a class="ml" href="../north-georgia/">Northern Georgia</a></li><li><a class="ml" href="#reviews">Reviews</a></li><li><a class="ml" href="#faq">FAQ</a></li></ul><div class="mcta"><a class="btn btn-dark" href="tel:+17705044652"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.4.55 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.3.55 3.4a1 1 0 01-.25 1z"/></svg> Call 770-504-4652</a><a class="btn btn-red" href="#estimate">Free Estimate</a></div></nav>
+</header>
 
 <main id="top">
 <section class="hero" style="padding:0">
@@ -401,7 +430,7 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
    <div class="grp"><h3>Monroe &amp; surrounding towns</h3><div class="townlist"><button type="button" class="pill home" data-city="monroe">Monroe</button><button type="button" class="pill" data-city="loganville">Loganville</button><button type="button" class="pill" data-city="social-circle">Social Circle</button><button type="button" class="pill" data-city="good-hope">Good Hope</button><button type="button" class="pill" data-city="winder">Winder</button><button type="button" class="pill" data-city="bethlehem">Bethlehem</button><button type="button" class="pill" data-city="between">Between</button><button type="button" class="pill" data-city="walnut-grove">Walnut Grove</button><button type="button" class="pill" data-city="oxford">Oxford</button></div></div>
    <div class="grp"><h3>North Metro &amp; Northern GA</h3><div class="townlist"><button type="button" class="pill" data-city="acworth">Acworth</button><button type="button" class="pill" data-city="kennesaw">Kennesaw</button><button type="button" class="pill" data-city="woodstock">Woodstock</button><button type="button" class="pill" data-city="roswell">Roswell</button><button type="button" class="pill" data-city="alpharetta">Alpharetta</button><button type="button" class="pill" data-city="cumming">Cumming</button><button type="button" class="pill" data-city="marietta">Marietta</button><button type="button" class="pill" data-city="brookhaven">Brookhaven</button><button type="button" class="pill" data-city="northern-ga">Northern GA</button></div></div>
    <p class="areanote">Don't see your town? <a href="tel:+17705044652">Call us at 770-504-4652</a>. We likely serve your area.</p>
-   <div class="areabtns"><a class="btn btn-red" href="../north-georgia/">See our North Metro &amp; Northern GA page <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></a></div>
+   <div class="areabtns btnrow"><a class="btn btn-red" href="../service-areas/">View all Service Areas <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></a><a class="btn btn-dark" href="../north-georgia/">See our North Metro &amp; Northern GA page <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></a><a class="btn btn-dark" href="../north-georgia/">See our North Metro &amp; Northern GA page <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></a></div>
   </div>
   <div class="smap-wrap">
 <svg class="smap" viewBox="0 0 900 700" role="img" aria-label="Schematic map of north Georgia showing Monroe, the Monroe-area towns, the North Metro cities and Northern Georgia, with I-20 as the southern edge of the service area" xmlns="http://www.w3.org/2000/svg">
@@ -439,7 +468,7 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
 <g class="pin n" data-city="brookhaven" tabindex="0" role="button" aria-label="Brookhaven"><circle class="hit" cx="298.9" cy="455.1" r="26"/><circle class="halo" cx="298.9" cy="455.1" r="20"/><circle class="dot" cx="298.9" cy="455.1" r="9"/><text class="tl" x="314.9" y="463.1" text-anchor="start">Brookhaven</text></g>
 <text class="fine" x="886" y="686" text-anchor="end">Schematic map · locations approximate</text>
 </svg>
-   <div class="mapcap" id="mapcap" aria-live="polite" data-default="Tap or hover a town to highlight it on the map.">Tap or hover a town to highlight it on the map.</div>
+   <div class="mapcap" id="mapcap" data-base="../service-areas/" aria-live="polite" data-default="Tap or hover a town to highlight it on the map.">Tap or hover a town to highlight it on the map.</div>
 <div class="legend"><span><i class="home"></i>Monroe, home base</span><span><i class="m"></i>Monroe-area towns</span><span><i class="n"></i>North Metro</span><span><i class="ng"></i>Northern GA</span><span><i class="hw"></i>I-75 · GA-400 · I-85</span><span><i class="i20"></i>I-20, southern edge</span></div>
   </div>
  </div>
@@ -533,7 +562,7 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
   <div class="cols">
    <div><img class="logo" src="../assets/logo.png" alt="Superior Roofing Company of Georgia"><p>Veteran- and family-owned since 1990.<br>The Roofer Georgia Families Call for Life.</p></div>
    <div><h4>Services</h4><ul><li>Roof Replacement</li><li>Roof Repair</li><li>Shingle Roofs</li><li>Metal Roofs</li><li>Slate Roof Repair</li><li>Flat &amp; TPO Roofs</li><li>Gutters</li></ul></div>
-   <div><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#reviews">Reviews</a></li><li><a href="../north-georgia/">Northern Georgia</a></li><li><a href="../certainteed/">CertainTeed Roofing</a></li><li><a href="#faq">FAQ</a></li><li><a href="#estimate">Contact</a></li></ul></div>
+   <div><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#reviews">Reviews</a></li><li><a href="../service-areas/">Service Areas</a></li><li><a href="../service-areas/">Service Areas</a></li><li><a href="../north-georgia/">Northern Georgia</a></li><li><a href="../certainteed/">CertainTeed Roofing</a></li><li><a href="#faq">FAQ</a></li><li><a href="#estimate">Contact</a></li></ul></div>
    <div><h4>Contact</h4><ul><li><a href="tel:+17705044652">770-504-4652</a></li><li>315 Nunnally Ridge Ct<br>Monroe, GA 30655</li><li>Chat, call or text 24/7</li></ul></div>
   </div>
   <div class="legal"><span>© Superior Roofing Company of Georgia, Inc.</span><span>Design mockup · Option A</span></div>
@@ -574,4 +603,26 @@ els.forEach(function(e){var id=e.getAttribute('data-city');
  e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();e.dispatchEvent(new Event('click'))}})});
 [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(a){a.addEventListener('click',function(){sel=a.getAttribute('data-go');hl(sel)})});
 var h=(location.hash||'').slice(1);if(C[h]){sel=h}
-hl(sel)})();</script><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#"],button');if(!a)return;var t=(a.textContent||'').toLowerCase();if(t.indexOf('chat')>-1||t.indexOf('ai assistant')>-1){e.preventDefault();if(window.webchatAPI&&window.webchatAPI.fillMessage){window.webchatAPI.fillMessage('Hi, I have a question about my roof');}}});</script><script src="https://cdn.apigateway.co/review-widget-client..prod/sdk.js" defer></script><script src="https://cdn.apigateway.co/webchat-client..prod/sdk.js" data-widget-id="d06bf742-d3b7-11f1-a856-9a98a11ff75b" defer></script></body></html>
+hl(sel)})();</script><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#"],button');if(!a)return;var t=(a.textContent||'').toLowerCase();if(t.indexOf('chat')>-1||t.indexOf('ai assistant')>-1){e.preventDefault();if(window.webchatAPI&&window.webchatAPI.fillMessage){window.webchatAPI.fillMessage('Hi, I have a question about my roof');}}});</script><script src="https://cdn.apigateway.co/review-widget-client..prod/sdk.js" defer></script><script src="https://cdn.apigateway.co/webchat-client..prod/sdk.js" data-widget-id="d06bf742-d3b7-11f1-a856-9a98a11ff75b" defer></script><script>(function(){
+var cap=document.getElementById('mapcap');if(!cap)return;
+var BASE=cap.getAttribute('data-base')||'';
+function add(){var b=cap.querySelector('b');if(!b)return;var name=b.textContent.trim();
+ var slug=name.toLowerCase().replace(/\s+/g,'-');var acts=cap.querySelector('.acts');
+ if(!acts){acts=document.createElement('div');acts.className='acts';cap.appendChild(acts)}
+ if(acts.querySelector('.sapage'))return;
+ var a=document.createElement('a');a.className='btn btn-red sapage';
+ if(slug==='northern-ga'){a.href='../north-georgia/';a.textContent='View the Northern GA page'}
+ else{a.href=BASE+slug+'/';a.textContent='View '+name+' roofing page'}
+ acts.insertBefore(a,acts.firstChild)}
+new MutationObserver(add).observe(cap,{childList:true});add();
+})();</script>
+<script>(function(){
+var b=document.querySelector('.menu-toggle'),m=document.getElementById('mobile-menu');if(!b||!m)return;
+function set(o){b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');if(o){m.removeAttribute('hidden')}else{m.setAttribute('hidden','')}}
+b.addEventListener('click',function(e){e.stopPropagation();set(b.getAttribute('aria-expanded')!=='true')});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
+document.addEventListener('click',function(e){if(b.getAttribute('aria-expanded')==='true'&&!m.contains(e.target)&&!b.contains(e.target))set(false)});
+window.addEventListener('resize',function(){if(window.innerWidth>1020)set(false)});
+})();</script>
+</body></html>
