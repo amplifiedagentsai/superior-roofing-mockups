@@ -388,6 +388,44 @@ nav.links a[aria-current="page"]{color:var(--red)}
 @media(min-width:1021px) and (max-width:1140px){nav.links{gap:14px;font-size:14.5px}header.nav .wrap{gap:12px;padding:0 18px}.nav-cta{gap:8px}.nav-cta .btn{padding:9px 12px;font-size:14.5px}header.nav img.logo{height:48px}}
 @media(max-width:1020px){.util-links{display:none}}
 </style>
+<style id="footerlinks">footer li a:hover{color:#fff;text-decoration:underline}footer .cols h4+ul li{margin-bottom:6px}.util-links a[aria-current="page"]{color:#fff;text-decoration:underline}</style>
+<style id="wx2css">
+.wx2{margin-top:26px;background:#fff;border:1px solid #d9d2c5;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(20,26,40,.14)}
+.wx2-head{background:linear-gradient(135deg,#1b2436 0%,#2d2e32 100%);color:#fff;padding:22px 26px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.wx2-ico{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;font-size:34px;line-height:1}
+.wx2-loc{display:block;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#f0b9c6;margin-bottom:8px}
+.wx2-now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.wx2-temp{font-family:var(--serif);font-size:42px;font-weight:700;line-height:1;color:#fff}
+.wx2-cond{font-weight:600;color:#eef1f6;font-size:18px}
+.wx2-meta{font-size:15px;color:#c9d0dc;margin-top:6px}
+.wx2-pill{display:inline-flex;align-items:center;gap:8px;border-radius:30px;padding:9px 16px;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.wx2-pill:before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.wx2-pill.ok{background:#e4f4ea;color:#1d6b3a}
+.wx2-pill.alert{background:var(--red);color:#fff;box-shadow:0 0 0 4px rgba(193,29,66,.35)}
+.wx2-pill.load{background:rgba(255,255,255,.12);color:#dfe4ec}
+.wx2-days{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e3dccf;border-bottom:1px solid #e3dccf}
+.wx2-day{background:#fbf9f5;padding:16px 18px;display:grid;gap:4px;justify-items:center;text-align:center}
+.wx2-day b.d{font:700 13px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.wx2-day .di{font-size:30px;line-height:1.2}
+.wx2-day .dc{font-size:15px;color:var(--ink2)}
+.wx2-day .hl{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink)}
+.wx2-day .hl span{color:var(--ink2);font-weight:500;font-size:17px}
+.wx2-day .st{font-size:14.5px;color:var(--ink2)}
+.wx2-day.sev{background:#fdf1f4}
+.wx2-day.sev b.d{color:var(--red)}
+.wx2-foot{padding:20px 26px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff}
+.wx2-foot p{margin:0;color:var(--ink2);font-size:16.5px;flex:1 1 380px}
+.wx2-foot .btnrow{flex:none}
+.wx2.alert .wx2-foot{background:var(--red);color:#fff}
+.wx2.alert .wx2-foot p{color:#fff;font-weight:600;font-size:17.5px}
+.wx2.alert .wx2-foot p b{display:block;font-family:var(--serif);font-size:21px;margin-bottom:4px}
+.wx2.alert .wx2-foot .btn-call{background:#fff;color:var(--red);border-color:#fff}
+.wx2.alert .wx2-foot .btn-call:hover{background:#fbe9ee}
+.wx2.alert .wx2-foot .lk{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.wx2-src{padding:0 26px 14px;font-size:13px;color:#8a8478;background:#fff}
+.wx2.alert .wx2-src{background:var(--red);color:#f6d3dc}
+@media(max-width:760px){.wx2-head{grid-template-columns:auto 1fr;padding:18px}.wx2-pill{grid-column:1/-1;justify-self:start}.wx2-days{grid-template-columns:1fr}.wx2-day{grid-template-columns:1fr auto;justify-items:start;text-align:left;align-items:center;column-gap:14px}.wx2-day .di{grid-row:1/3;grid-column:2;font-size:34px}.wx2-foot{padding:18px}.wx2-foot .btnrow{width:100%}.wx2-foot .btnrow .btn{width:100%;justify-content:center}.wx2-src{padding:0 18px 12px}}
+</style>
 <style id="menupages">
 .crumb{background:var(--sand);border-bottom:1px solid var(--line);font-size:15px}
 .crumb .wrap{padding-top:12px;padding-bottom:12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:var(--ink2)}
@@ -464,7 +502,6 @@ main p a:not(.btn):hover,main li a:not(.btn):hover{text-decoration-color:var(--r
 @media(max-width:680px){.icards,.icards.two,.steps,.steps.five,.proj,.cinfo,.faqgrid,.rel{grid-template-columns:1fr}.pghero .wrap{padding-top:48px;padding-bottom:48px}.gmfeat{padding:14px}.scorenum{font-size:56px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://amplifiedagentsai.github.io/superior-roofing-mockups/option-a/"}, {"@type": "ListItem", "position": 2, "name": "Flat Roof Installation", "item": "https://amplifiedagentsai.github.io/superior-roofing-mockups/flat-roof-installation/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the advantages of a flat roof?", "acceptedAnswer": {"@type": "Answer", "text": "Flat roofs make efficient use of space for things like HVAC units, are easier to access for maintenance, and give a clean, modern look. With modern materials and proper installation they provide excellent waterproofing."}}, {"@type": "Question", "name": "How do you keep a flat roof from leaking?", "acceptedAnswer": {"@type": "Answer", "text": "Through careful measurement and proper slope for drainage, well-sealed seams such as heat-welded TPO seams, and careful flashing around every penetration."}}, {"@type": "Question", "name": "What flat roofing materials do you use?", "acceptedAnswer": {"@type": "Answer", "text": "We work with TPO, EPDM, PVC and modified bitumen, and we help you choose the best fit for your property."}}, {"@type": "Question", "name": "Do you offer a warranty on new flat roofs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Newly installed roofs, including flat roofs, come with our ten-year warranty."}}]}, {"@type": "Service", "name": "Flat Roof Installation", "provider": {"@type": "RoofingContractor", "name": "Superior Roofing Company of Georgia, Inc.", "telephone": "+1-770-504-4652", "address": {"@type": "PostalAddress", "streetAddress": "315 Nunnally Ridge Ct", "addressLocality": "Monroe", "addressRegion": "GA", "postalCode": "30655"}}, "areaServed": ["Monroe, GA", "Loganville, GA", "Social Circle, GA", "Good Hope, GA", "Winder, GA", "Bethlehem, GA", "Between, GA", "Walnut Grove, GA", "Oxford, GA", "Marietta, GA", "Brookhaven, GA", "Acworth, GA", "Kennesaw, GA", "Woodstock, GA", "Roswell, GA", "Alpharetta, GA", "Cumming, GA"]}]}</script>
-<style id="footerlinks">footer li a:hover{color:#fff;text-decoration:underline}footer .cols h4+ul li{margin-bottom:6px}.util-links a[aria-current="page"]{color:#fff;text-decoration:underline}</style>
 </head>
 <body>
 <div class="mock"><b>Flat Roof Installation page preview</b> · Styled to match Option A · Design mockup for Superior Roofing Company of Georgia — not a live page</div>
@@ -575,21 +612,57 @@ main p a:not(.btn):hover,main li a:not(.btn):hover{text-decoration-color:var(--r
   <div class="legal"><span>© Superior Roofing Company of Georgia, Inc.</span><span>Design mockup · Flat Roof Installation page</span></div>
  </div>
 </footer>
-<script>(function(){
+<script id="wx2js">(function(){
 var w=document.getElementById('weather');if(!w)return;
-var codes={0:['Clear sky','\u2600\uFE0F'],1:['Mainly clear','\uD83C\uDF24\uFE0F'],2:['Partly cloudy','\u26C5'],3:['Overcast','\u2601\uFE0F'],45:['Fog','\uD83C\uDF2B\uFE0F'],48:['Freezing fog','\uD83C\uDF2B\uFE0F'],51:['Light drizzle','\uD83C\uDF26\uFE0F'],53:['Drizzle','\uD83C\uDF26\uFE0F'],55:['Heavy drizzle','\uD83C\uDF27\uFE0F'],56:['Freezing drizzle','\uD83C\uDF27\uFE0F'],57:['Freezing drizzle','\uD83C\uDF27\uFE0F'],61:['Light rain','\uD83C\uDF26\uFE0F'],63:['Rain','\uD83C\uDF27\uFE0F'],65:['Heavy rain','\uD83C\uDF27\uFE0F'],66:['Freezing rain','\uD83C\uDF27\uFE0F'],67:['Freezing rain','\uD83C\uDF27\uFE0F'],71:['Light snow','\uD83C\uDF28\uFE0F'],73:['Snow','\uD83C\uDF28\uFE0F'],75:['Heavy snow','\uD83C\uDF28\uFE0F'],77:['Snow grains','\uD83C\uDF28\uFE0F'],80:['Rain showers','\uD83C\uDF26\uFE0F'],81:['Rain showers','\uD83C\uDF27\uFE0F'],82:['Heavy showers','\u26C8\uFE0F'],85:['Snow showers','\uD83C\uDF28\uFE0F'],86:['Snow showers','\uD83C\uDF28\uFE0F'],95:['Thunderstorm','\u26C8\uFE0F'],96:['Thunderstorm with hail','\u26C8\uFE0F'],99:['Thunderstorm with hail','\u26C8\uFE0F']};
-function fallback(){document.getElementById('wx-cond').textContent='Live weather is unavailable right now.';document.getElementById('wx-meta').textContent='Call 770-504-4652 if a storm may have damaged your roof.';}
-var u='https://api.open-meteo.com/v1/forecast?latitude='+w.getAttribute('data-lat')+'&longitude='+w.getAttribute('data-lon')+'&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York';
-var ctl=('AbortController' in window)?new AbortController():null;var to=setTimeout(function(){if(ctl)ctl.abort()},8000);
-fetch(u,ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(d){
- clearTimeout(to);var c=d&&d.current;if(!c||c.temperature_2m==null)throw new Error('nodata');
- var k=codes[c.weather_code]||['Current conditions',''];
- document.getElementById('wx-temp').textContent=Math.round(c.temperature_2m)+'\u00B0F';
- document.getElementById('wx-cond').textContent=k[0];if(k[1])document.getElementById('wx-ico').textContent=k[1];
- var m='Wind '+Math.round(c.wind_speed_10m)+' mph';if(c.wind_gusts_10m!=null)m+=' \u00B7 gusts '+Math.round(c.wind_gusts_10m)+' mph';
- var t=(c.time||'').split('T')[1];if(t)m+=' \u00B7 updated '+t+' ET';
- document.getElementById('wx-meta').textContent=m;
-}).catch(function(){clearTimeout(to);fallback()});
+var codes={0:['Clear sky','\u2600\uFE0F'],1:['Mainly clear','\uD83C\uDF24\uFE0F'],2:['Partly cloudy','\u26C5'],3:['Overcast','\u2601\uFE0F'],45:['Fog','\uD83C\uDF2B\uFE0F'],48:['Freezing fog','\uD83C\uDF2B\uFE0F'],51:['Light drizzle','\uD83C\uDF26\uFE0F'],53:['Drizzle','\uD83C\uDF26\uFE0F'],55:['Heavy drizzle','\uD83C\uDF27\uFE0F'],56:['Freezing drizzle','\uD83C\uDF28\uFE0F'],57:['Freezing drizzle','\uD83C\uDF28\uFE0F'],61:['Light rain','\uD83C\uDF26\uFE0F'],63:['Rain','\uD83C\uDF27\uFE0F'],65:['Heavy rain','\uD83C\uDF27\uFE0F'],66:['Freezing rain','\uD83C\uDF28\uFE0F'],67:['Freezing rain','\uD83C\uDF28\uFE0F'],71:['Light snow','\uD83C\uDF28\uFE0F'],73:['Snow','\uD83C\uDF28\uFE0F'],75:['Heavy snow','\u2744\uFE0F'],77:['Snow grains','\uD83C\uDF28\uFE0F'],80:['Rain showers','\uD83C\uDF26\uFE0F'],81:['Rain showers','\uD83C\uDF27\uFE0F'],82:['Heavy rain showers','\u26C8\uFE0F'],85:['Snow showers','\uD83C\uDF28\uFE0F'],86:['Heavy snow showers','\u2744\uFE0F'],95:['Thunderstorm','\u26C8\uFE0F'],96:['Thunderstorm with hail','\u26C8\uFE0F'],99:['Thunderstorm with heavy hail','\u26C8\uFE0F']};
+var SEV=[95,96,99,56,57,66,67,75,85,86,65,82];
+var KW=['tornado','thunderstorm','severe','hail','ice storm','freezing rain','winter storm','high wind','wind advisory','flash flood','tropical'];
+var lat=w.getAttribute('data-lat'),lon=w.getAttribute('data-lon'),loc=w.getAttribute('data-loc')||'';
+var city=loc.replace(/,\s*GA\s*$/,'');
+var leak=w.getAttribute('data-leak')||'roof-leak-repairs/';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function withTimeout(p,ms,ctl){return new Promise(function(res,rej){var t=setTimeout(function(){try{ctl&&ctl.abort()}catch(e){} rej(new Error('timeout'))},ms);p.then(function(v){clearTimeout(t);res(v)},function(e){clearTimeout(t);rej(e)})})}
+function getJSON(u,ms,headers){var ctl=('AbortController' in window)?new AbortController():null;var o=ctl?{signal:ctl.signal}:{};if(headers)o.headers=headers;return withTimeout(fetch(u,o).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}),ms,ctl)}
+function dayName(s,i){if(i===0)return 'Today';var d=new Date(s+'T12:00:00');return d.toLocaleDateString('en-US',{weekday:'long'})}
+function severeCode(c){return SEV.indexOf(Number(c))>-1}
+function renderDays(d){var D=d.daily;if(!D||!D.time){$('wx-days').innerHTML='';return false}
+ var sevAny=false,h='';
+ for(var i=0;i<Math.min(3,D.time.length);i++){var k=codes[D.weather_code[i]]||['',''];var g=D.wind_gusts_10m_max?D.wind_gusts_10m_max[i]:null;var pp=D.precipitation_probability_max?D.precipitation_probability_max[i]:null;
+  var sev=severeCode(D.weather_code[i])||(g!=null&&g>=35);if(sev)sevAny=true;
+  h+='<div class="wx2-day'+(sev?' sev':'')+'"><b class="d">'+esc(dayName(D.time[i],i))+'</b><span class="di" aria-hidden="true">'+(k[1]||'\u2601\uFE0F')+'</span><span class="dc">'+esc(k[0])+'</span>'
+   +'<span class="hl">'+Math.round(D.temperature_2m_max[i])+'\u00B0 <span>/ '+Math.round(D.temperature_2m_min[i])+'\u00B0</span></span>'
+   +'<span class="st">'+(pp!=null?'Rain chance '+Math.round(pp)+'%':'')+(g!=null?' \u00B7 gusts '+Math.round(g)+' mph':'')+'</span></div>'}
+ $('wx-days').innerHTML=h;return sevAny}
+function setPill(state){var p=$('wx-pill');p.className='wx2-pill '+state;p.textContent=state==='alert'?'Storm Alert':(state==='ok'?'All Clear':'Checking weather')}
+function calm(){w.classList.remove('alert');$('wx-foot').innerHTML='<p>Clear skies right now \u2014 great time for a free roof check before the next storm. And whenever bad weather hits, we offer emergency tarping.</p><div class="btnrow"><a class="btn btn-dark" href="#estimate">Request a Free Storm Inspection</a></div>'}
+function alertState(name){w.classList.add('alert');setPill('alert');
+ var title=name?esc(name)+' \u2014 severe weather alert for '+esc(city):'Severe weather alert for '+esc(city);
+ $('wx-foot').innerHTML='<p><b>'+title+'</b>We offer emergency roof tarping &amp; leak response. If you need us, we\'re here to help.</p><div class="btnrow"><a class="btn btn-call" href="tel:+17705044652">Call 770-504-4652 for Emergency Tarping</a><a class="lk" href="'+leak+'">Roof leak repairs &rarr;</a></div>'}
+if(/[?&]storm_preview=1/.test(location.search)){
+ $('wx-ico').textContent='\u26C8\uFE0F';$('wx-temp').textContent='68\u00B0F';$('wx-cond').textContent='Thunderstorm';$('wx-meta').textContent='Wind 22 mph \u00B7 gusts 41 mph \u00B7 storm preview';
+ $('wx-days').innerHTML='<div class="wx2-day sev"><b class="d">Today</b><span class="di">\u26C8\uFE0F</span><span class="dc">Thunderstorm</span><span class="hl">74\u00B0 <span>/ 63\u00B0</span></span><span class="st">Rain chance 90% \u00B7 gusts 41 mph</span></div>'
+  +'<div class="wx2-day"><b class="d">Tomorrow</b><span class="di">\uD83C\uDF27\uFE0F</span><span class="dc">Rain</span><span class="hl">70\u00B0 <span>/ 58\u00B0</span></span><span class="st">Rain chance 60% \u00B7 gusts 24 mph</span></div>'
+  +'<div class="wx2-day"><b class="d">Next day</b><span class="di">\u26C5</span><span class="dc">Partly cloudy</span><span class="hl">66\u00B0 <span>/ 49\u00B0</span></span><span class="st">Rain chance 10% \u00B7 gusts 15 mph</span></div>';
+ alertState('Severe Thunderstorm Warning');$('wx-src').textContent='Preview of the severe-weather state (storm_preview=1). Live data comes from Open-Meteo and the National Weather Service.';return}
+var om='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&forecast_days=3&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York';
+var nws='https://api.weather.gov/alerts/active?point='+lat+','+lon;
+var pOm=getJSON(om,9000).catch(function(){return null});
+var pNws=getJSON(nws,7000,{'Accept':'application/geo+json'}).catch(function(){return null});
+Promise.all([pOm,pNws]).then(function(r){
+ var d=r[0],a=r[1];var omSev=false,nwsName=null;
+ if(d&&d.current&&d.current.temperature_2m!=null){var c=d.current;var k=codes[c.weather_code]||['Current conditions',''];
+  $('wx-temp').textContent=Math.round(c.temperature_2m)+'\u00B0F';$('wx-cond').textContent=k[0];if(k[1])$('wx-ico').textContent=k[1];
+  var m='Wind '+Math.round(c.wind_speed_10m)+' mph';if(c.wind_gusts_10m!=null)m+=' \u00B7 gusts '+Math.round(c.wind_gusts_10m)+' mph';
+  var t=(c.time||'').split('T')[1];if(t)m+=' \u00B7 updated '+t+' ET';$('wx-meta').textContent=m;
+  omSev=severeCode(c.weather_code)||(c.wind_gusts_10m!=null&&c.wind_gusts_10m>=35);
+  if(renderDays(d))omSev=true;
+ } else {$('wx-cond').textContent='Live weather is unavailable right now.';$('wx-meta').textContent='Call 770-504-4652 if a storm may have damaged your roof.';$('wx-days').innerHTML=''}
+ if(a&&a.features&&a.features.length){for(var i=0;i<a.features.length;i++){var ev=(a.features[i].properties&&a.features[i].properties.event)||'';var lo=ev.toLowerCase();
+   for(var j=0;j<KW.length;j++){if(lo.indexOf(KW[j])>-1){nwsName=ev;break}} if(nwsName)break}}
+ if(nwsName||omSev){alertState(nwsName)}else{setPill(d?'ok':'load');calm()}
+ var src='Live weather from Open-Meteo';src+=a?' \u00B7 alerts from the National Weather Service':'';$('wx-src').textContent=src;
+});
 })();</script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#"],button');if(!a)return;var t=(a.textContent||'').toLowerCase();if(t.indexOf('chat')>-1||t.indexOf('ai assistant')>-1){e.preventDefault();if(window.webchatAPI&&window.webchatAPI.fillMessage){window.webchatAPI.fillMessage('Hi, I have a question about my roof');}}});</script><script src="https://cdn.apigateway.co/review-widget-client..prod/sdk.js" defer></script><script src="https://cdn.apigateway.co/webchat-client..prod/sdk.js" data-widget-id="d06bf742-d3b7-11f1-a856-9a98a11ff75b" defer></script><script>(function(){
 var b=document.querySelector('.menu-toggle'),m=document.getElementById('mobile-menu');if(!b||!m)return;
