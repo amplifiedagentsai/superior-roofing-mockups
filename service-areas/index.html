@@ -344,16 +344,61 @@ footer .legal{border-top:1px solid #333;margin-top:36px;padding-top:20px;font-si
  header.nav img.logo{height:46px}
 }
 </style>
-<style id="officialbadge">.smbadge.official{display:flex;flex-direction:column;align-items:center;gap:12px}.smbadge.official img{width:240px;height:auto}.smbadge.official .since2{font-weight:700;font-size:15px;color:#1f2a44;letter-spacing:.04em;text-align:center}@media(max-width:680px){.smbadge.official img{width:205px}}</style></head>
+<style id="officialbadge">.smbadge.official{display:flex;flex-direction:column;align-items:center;gap:12px}.smbadge.official img{width:240px;height:auto}.smbadge.official .since2{font-weight:700;font-size:15px;color:#1f2a44;letter-spacing:.04em;text-align:center}@media(max-width:680px){.smbadge.official img{width:205px}}</style><style id="livenav">/*nav matched to superiorroofs.com*/
+.nav-cta{flex:none}
+.nav-cta .btn{white-space:nowrap}
+header.nav .wrap>a:first-child{flex:none}
+.util .wrap{align-items:center}
+.util-links{display:flex;gap:22px;margin-left:auto;margin-right:26px}
+.util-links a{font-weight:600;color:#e9e5de}
+.util-links a:hover{color:#fff;text-decoration:underline}
+header.nav{position:sticky}
+header.nav .wrap{gap:20px}
+nav.links{align-items:center;gap:24px;white-space:nowrap}
+nav.links a[aria-current="page"]{color:var(--red)}
+.dd{position:relative;display:flex;align-items:center}
+.dd-top{display:inline-flex;align-items:center;gap:6px}
+.dd .car{display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.75}
+.dd-btn{display:none}
+.dd-menu{position:absolute;top:100%;left:-18px;min-width:270px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:0 0 10px 10px;box-shadow:0 18px 34px rgba(0,0,0,.14);padding:10px 0;margin:0;list-style:none;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s,transform .15s,visibility .15s;z-index:40}
+.dd:before{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+.dd:hover>.dd-menu,.dd:focus-within>.dd-menu,.dd.open>.dd-menu{opacity:1;visibility:visible;transform:none}
+.dd-menu li{list-style:none;position:relative}
+.dd-menu a{display:block;padding:9px 22px;font-size:15.5px;font-weight:600;color:var(--ink)}
+.dd-menu a:hover,.dd-menu a:focus-visible{background:#faf6ef;color:var(--red)}
+.dd-sub>a:after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:10px;vertical-align:middle;opacity:.7}
+.dd-sub>ul{position:absolute;left:100%;top:-10px;min-width:220px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:0 0 10px 10px;box-shadow:0 18px 34px rgba(0,0,0,.14);padding:10px 0;margin:0;opacity:0;visibility:hidden;transition:.15s}
+.dd-sub:hover>ul,.dd-sub:focus-within>ul{opacity:1;visibility:visible}
+.dd-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;min-width:500px;left:auto;right:-40px;padding:16px 6px 10px}
+.dd-cols ul{list-style:none;margin:0;padding:0}
+.dd-h{display:block;padding:4px 22px 8px;font:700 12px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.dd-all{grid-column:1/-1;margin:8px 16px 4px;border-top:1px solid var(--line);color:var(--red)!important;padding-top:12px!important}
+.mmenu .mrow{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.mmenu .mrow .ml{flex:1;border-bottom:0!important}
+.msub-btn{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.msub-btn span{display:block;width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg) translate(-2px,-2px);transition:.2s}
+.msub-btn[aria-expanded="true"] span{transform:rotate(-135deg) translate(-2px,-2px)}
+.msub-btn:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.mmenu ul.msub-list{list-style:none;margin:0;padding:4px 0 8px 16px;background:#faf7f2;border-bottom:1px solid var(--line)}
+.mmenu ul.msub-list[hidden]{display:none}
+.mmenu .msub-list li a{display:block;padding:10px 4px;font-size:16.5px;color:var(--ink)}
+.mmenu .msub-list li a:hover{color:var(--red)}
+.mmenu .msub-list li.mh{padding:12px 4px 4px;font:700 12px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+[id^="svc-"],#services,#about,#projects,#reviews,#estimate,#credential,#shingles{scroll-margin-top:96px}
+@media(min-width:1021px) and (max-width:1200px){nav.links{gap:18px;font-size:15px}header.nav .wrap{gap:14px}.nav-cta{gap:8px}.nav-cta .btn{padding:10px 14px;font-size:15px}}
+@media(min-width:1021px) and (max-width:1140px){nav.links{gap:14px;font-size:14.5px}header.nav .wrap{gap:12px;padding:0 18px}.nav-cta{gap:8px}.nav-cta .btn{padding:9px 12px;font-size:14.5px}header.nav img.logo{height:48px}}
+@media(max-width:1020px){.util-links{display:none}}
+</style>
+</head>
 <body>
 <div class="mock"><b>Service Areas hub</b> · Styled to match Option A · Design mockup for Superior Roofing Company of Georgia — not a live page</div>
-<div class="util"><div class="wrap"><span class="hide-m">Veteran- and family-owned since 1990 · Free estimates</span><span>Call us today: <a href="tel:+17705044652">770-504-4652</a></span></div></div>
+<div class="util"><div class="wrap"><span class="hide-m">Veteran- and family-owned since 1990 &middot; Free estimates</span><nav class="util-links" aria-label="Secondary"><a href="../option-a/#projects">Recent Projects</a><a href="#reviews">Reviews</a><a href="#estimate">Contact</a></nav><span class="util-call">Call us today: <a href="tel:+17705044652">770-504-4652</a></span></div></div>
 <header class="nav"><div class="wrap">
  <a href="../option-a/"><img class="logo" src="../assets/logo-light.png" alt="Superior Roofing Company of Georgia, Inc."></a>
- <nav class="links"><a href="../option-a/">Home</a><a href="../service-areas/">Service Areas</a><a href="../certainteed/">CertainTeed</a><a href="../north-georgia/">Northern GA</a><a href="#reviews">Reviews</a></nav>
+ <nav class="links" aria-label="Main"><a href="../option-a/">Home</a><a href="../option-a/#about">About Us</a><div class="dd"><a href="../option-a/#services" class="dd-top" aria-haspopup="true" aria-expanded="false">Roofing Services <span class="car" aria-hidden="true"></span></a><button type="button" class="dd-btn" aria-expanded="false" aria-label="Show Roofing Services submenu"></button><ul class="dd-menu"><li><a href="../option-a/#svc-repair">Roof Repair</a></li><li><a href="../option-a/#svc-flat">Flat Roof Installation</a></li><li><a href="../option-a/#svc-repair">Roof Leak Repairs</a></li><li><a href="../option-a/#svc-replacement">Roof Replacement</a></li><li><a href="../option-a/#services">Roof Maintenance</a></li><li><a href="../option-a/#services">Roof Cleaning Services</a></li><li><a href="../option-a/#services">Chimney Cap Replacements</a></li><li><a href="../certainteed/#shingles">Shingle Roofing</a></li><li><a href="../option-a/#svc-shingle">Shingle Repair And Replacement</a></li><li><a href="../option-a/#services">Skylights</a></li><li><a href="../certainteed/#credential">CertainTeed ShingleMaster&#8482; PREMIER</a></li><li class="dd-sub"><a href="../option-a/#svc-gutters">Gutter Services</a><ul><li><a href="../option-a/#svc-gutters">Gutter Installation</a></li><li><a href="../option-a/#svc-gutters">Gutter Repairs</a></li></ul></li></ul></div><a href="../option-a/#svc-flat">Commercial TPO Roofing</a><div class="dd dd-areas"><a href="#top" class="dd-top" aria-haspopup="true" aria-expanded="false">Areas We Serve <span class="car" aria-hidden="true"></span></a><button type="button" class="dd-btn" aria-expanded="false" aria-label="Show Areas We Serve submenu"></button><div class="dd-menu dd-cols"><div><span class="dd-h">Monroe &amp; Surrounding Towns</span><ul><li><a href="../service-areas/monroe/">Monroe</a></li><li><a href="../service-areas/loganville/">Loganville</a></li><li><a href="../service-areas/social-circle/">Social Circle</a></li><li><a href="../service-areas/good-hope/">Good Hope</a></li><li><a href="../service-areas/winder/">Winder</a></li><li><a href="../service-areas/bethlehem/">Bethlehem</a></li><li><a href="../service-areas/between/">Between</a></li><li><a href="../service-areas/walnut-grove/">Walnut Grove</a></li><li><a href="../service-areas/oxford/">Oxford</a></li></ul></div><div><span class="dd-h">North Metro &amp; Northern GA</span><ul><li><a href="../service-areas/marietta/">Marietta</a></li><li><a href="../service-areas/brookhaven/">Brookhaven</a></li><li><a href="../service-areas/acworth/">Acworth</a></li><li><a href="../service-areas/kennesaw/">Kennesaw</a></li><li><a href="../service-areas/woodstock/">Woodstock</a></li><li><a href="../service-areas/roswell/">Roswell</a></li><li><a href="../service-areas/alpharetta/">Alpharetta</a></li><li><a href="../service-areas/cumming/">Cumming</a></li><li><a href="../north-georgia/">Northern GA</a></li></ul></div><a class="dd-all" href="#top">View all Service Areas &rarr;</a></div></div></nav>
  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span aria-hidden="true"></span></button>
  <div class="nav-cta"><a class="btn btn-dark" href="tel:+17705044652"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.4.55 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.3.55 3.4a1 1 0 01-.25 1z"/></svg> 770-504-4652</a><a class="btn btn-red" href="#estimate">Free Estimate</a></div>
-</div><nav class="mmenu" id="mobile-menu" aria-label="Mobile menu" hidden><ul><li><a class="ml" href="../option-a/">Home</a></li><li><a class="ml" href="../option-a/#services">Services</a></li><li><a class="ml" href="../certainteed/">CertainTeed</a></li><li><a class="ml" href="../service-areas/">Service Areas</a></li><li><a class="ml" href="../north-georgia/">Northern Georgia</a></li><li><a class="ml" href="#reviews">Reviews</a></li><li><a class="ml" href="../option-a/#faq">FAQ</a></li></ul><div class="mcta"><a class="btn btn-dark" href="tel:+17705044652"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.4.55 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.3.55 3.4a1 1 0 01-.25 1z"/></svg> Call 770-504-4652</a><a class="btn btn-red" href="#estimate">Free Estimate</a></div></nav>
+</div><nav class="mmenu" id="mobile-menu" aria-label="Mobile menu" hidden><ul><li><a class="ml" href="../option-a/">Home</a></li><li><a class="ml" href="../option-a/#about">About Us</a></li><li class="msub"><div class="mrow"><a class="ml" href="../option-a/#services">Roofing Services</a><button type="button" class="msub-btn" aria-expanded="false" aria-controls="m-svc" aria-label="Show Roofing Services submenu"><span aria-hidden="true"></span></button></div><ul class="msub-list" id="m-svc" hidden><li><a href="../option-a/#svc-repair">Roof Repair</a></li><li><a href="../option-a/#svc-flat">Flat Roof Installation</a></li><li><a href="../option-a/#svc-repair">Roof Leak Repairs</a></li><li><a href="../option-a/#svc-replacement">Roof Replacement</a></li><li><a href="../option-a/#services">Roof Maintenance</a></li><li><a href="../option-a/#services">Roof Cleaning Services</a></li><li><a href="../option-a/#services">Chimney Cap Replacements</a></li><li><a href="../certainteed/#shingles">Shingle Roofing</a></li><li><a href="../option-a/#svc-shingle">Shingle Repair And Replacement</a></li><li><a href="../option-a/#services">Skylights</a></li><li><a href="../certainteed/#credential">CertainTeed ShingleMaster&#8482; PREMIER</a></li><li class="mh">Gutter Services</li><li><a href="../option-a/#svc-gutters">Gutter Installation</a></li><li><a href="../option-a/#svc-gutters">Gutter Repairs</a></li></ul></li><li><a class="ml" href="../option-a/#svc-flat">Commercial TPO Roofing</a></li><li class="msub"><div class="mrow"><a class="ml" href="#top">Areas We Serve</a><button type="button" class="msub-btn" aria-expanded="false" aria-controls="m-areas" aria-label="Show Areas We Serve submenu"><span aria-hidden="true"></span></button></div><ul class="msub-list" id="m-areas" hidden><li class="mh">Monroe &amp; Surrounding Towns</li><li><a href="../service-areas/monroe/">Monroe</a></li><li><a href="../service-areas/loganville/">Loganville</a></li><li><a href="../service-areas/social-circle/">Social Circle</a></li><li><a href="../service-areas/good-hope/">Good Hope</a></li><li><a href="../service-areas/winder/">Winder</a></li><li><a href="../service-areas/bethlehem/">Bethlehem</a></li><li><a href="../service-areas/between/">Between</a></li><li><a href="../service-areas/walnut-grove/">Walnut Grove</a></li><li><a href="../service-areas/oxford/">Oxford</a></li><li class="mh">North Metro &amp; Northern GA</li><li><a href="../service-areas/marietta/">Marietta</a></li><li><a href="../service-areas/brookhaven/">Brookhaven</a></li><li><a href="../service-areas/acworth/">Acworth</a></li><li><a href="../service-areas/kennesaw/">Kennesaw</a></li><li><a href="../service-areas/woodstock/">Woodstock</a></li><li><a href="../service-areas/roswell/">Roswell</a></li><li><a href="../service-areas/alpharetta/">Alpharetta</a></li><li><a href="../service-areas/cumming/">Cumming</a></li><li><a href="../north-georgia/">Northern GA</a></li><li><a href="#top"><b>View all Service Areas &rarr;</b></a></li></ul></li><li><a class="ml" href="../option-a/#projects">Recent Projects</a></li><li><a class="ml" href="#reviews">Reviews</a></li><li><a class="ml" href="#estimate">Contact</a></li></ul><div class="mcta"><a class="btn btn-dark" href="tel:+17705044652"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.4.55 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.3.55 3.4a1 1 0 01-.25 1z"/></svg> Call 770-504-4652</a><a class="btn btn-red" href="#estimate">Free Estimate</a></div></nav>
 </header>
 
 <main id="top">
@@ -544,5 +589,15 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}});
 document.addEventListener('click',function(e){if(b.getAttribute('aria-expanded')==='true'&&!m.contains(e.target)&&!b.contains(e.target))set(false)});
 window.addEventListener('resize',function(){if(window.innerWidth>1020)set(false)});
+})();</script>
+<script id="livenavjs">(function(){
+function closeAll(except){document.querySelectorAll('.dd.open').forEach(function(d){if(d!==except){d.classList.remove('open');var t=d.querySelector('.dd-top');if(t)t.setAttribute('aria-expanded','false')}})}
+document.querySelectorAll('.dd').forEach(function(d){var t=d.querySelector('.dd-top');
+ t.addEventListener('click',function(e){if(window.innerWidth<=1020)return; if(!d.classList.contains('open')&&!d.matches(':hover')){e.preventDefault();closeAll(d);d.classList.add('open');t.setAttribute('aria-expanded','true')}});
+ d.addEventListener('mouseleave',function(){d.classList.remove('open');t.setAttribute('aria-expanded','false')});
+});
+document.addEventListener('click',function(e){if(!e.target.closest('.dd'))closeAll()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();document.querySelectorAll('.dd.open').forEach(function(){})}});
+document.querySelectorAll('.msub-btn').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var l=document.getElementById(b.getAttribute('aria-controls'));var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');if(o)l.setAttribute('hidden','');else l.removeAttribute('hidden')})});
 })();</script>
 </body></html>
