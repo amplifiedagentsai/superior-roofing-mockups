@@ -1,0 +1,7 @@
+# Preview indexing is handled by the Edge Function preview-noindex,
+# which sets X-Robots-Tag: noindex only on *.netlify.app hosts.
+# Do not add a site-wide X-Robots-Tag here; that would also noindex
+# https://www.superiorroofs.com after DNS cutover.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
