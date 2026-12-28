@@ -262,7 +262,7 @@ def extract_article(raw: str) -> tuple[str, str, str] | None:
     cleaned = []
     for p in paras:
         p = re.sub(r"metro[ -]?atlanta|atlanta metro|greater atlanta", "East & Northern Atlanta", p, flags=re.I)
-        if re.search(r"\b(Statham|Bogart|Watkinsville|Jefferson|Cartersville)\b", p, re.I):
+        if re.search(r"\b(Statham|Bogart|Watkinsville|Athens|Jefferson|Cartersville)\b", p, re.I):
             continue
         if re.search(r"metal roof coating", p, re.I):
             continue
