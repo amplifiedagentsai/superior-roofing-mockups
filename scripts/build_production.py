@@ -397,8 +397,6 @@ new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 }})(window,document,'script','dataLayer','{GTM_ID}');</script>
-<script data-settings-id="on3Ow6ELasEgtN" id="usercentrics-cmp" src="https://web.cmp.usercentrics.eu/ui/loader.js" async></script>
-<script src="https://privacy-proxy.usercentrics.eu/latest/uc-block.bundle.js"></script>
 <script>(function(c,l,a,r,i,t,y){{
 c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
 t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
@@ -876,6 +874,8 @@ def verify() -> None:
             problems.append(f"{rel}: missing GTM")
         if CLARITY_ID not in text:
             problems.append(f"{rel}: missing Clarity")
+        if re.search(r"usercentrics", text, re.I):
+            problems.append(f"{rel}: Usercentrics must not be included")
         if "G-TRSKXEJDZ0" in text or "G-V1Y5JCCS4G" in text or "502373294" in text:
             problems.append(f"{rel}: standalone GA4 tag would double-count")
         for key in ("og:title", "og:description", "og:url", "og:image", "og:type", "og:site_name", "twitter:card", "twitter:title", "twitter:description", "twitter:image"):
