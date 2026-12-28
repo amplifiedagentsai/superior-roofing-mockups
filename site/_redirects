@@ -1,5 +1,7 @@
 # 301s from the current Duda site, mockup URLs, and dropped pages.
-# Netlify processes these before netlify.toml redirects.
+# Path-level redirects only. Do not add host rules such as
+# https://superiorroofs.com/* -> https://www.superiorroofs.com/:splat.
+# Netlify's primary-domain setting handles apex and www.
 
 /option-a  /  301
 /option-a/  /  301

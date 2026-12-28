@@ -565,6 +565,30 @@ def blog_target(slug: str) -> str:
     return "/"
 
 
+def assert_path_redirects(path: Path) -> None:
+    """Reject apex/www host redirects. Netlify primary-domain handles those."""
+    problems = []
+    for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        raw = line.strip()
+        if not raw or raw.startswith("#"):
+            continue
+        parts = raw.split()
+        src = parts[0]
+        dest = parts[1] if len(parts) > 1 else ""
+        if src.startswith(("http://", "https://")) or dest.startswith(("http://", "https://")) or not src.startswith("/"):
+            problems.append(f"{path}:{i}: host-level redirect is not allowed: {raw}")
+    toml = ROOT / "netlify.toml"
+    if toml.exists():
+        for line in toml.read_text(encoding="utf-8").splitlines():
+            stripped = line.strip()
+            if stripped.startswith("#"):
+                continue
+            if re.search(r'(from|to)\s*=\s*"https?://', stripped):
+                problems.append("netlify.toml must not contain apex/www host redirects")
+    if problems:
+        raise SystemExit("\n".join(problems))
+
+
 def write_redirects() -> None:
     rules: list[tuple[str, str]] = []
 
@@ -701,7 +725,9 @@ def write_redirects() -> None:
     seen = set()
     lines = [
         "# 301s from the current Duda site, mockup URLs, and dropped pages.",
-        "# Netlify processes these before netlify.toml redirects.",
+        "# Path-level redirects only. Do not add host rules such as",
+        "# https://superiorroofs.com/* -> https://www.superiorroofs.com/:splat.",
+        "# Netlify's primary-domain setting handles apex and www.",
         "",
     ]
     for src, dest in rules:
@@ -711,6 +737,7 @@ def write_redirects() -> None:
         seen.add(key)
         lines.append(f"{src}  {dest}  301")
     (OUT / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    assert_path_redirects(OUT / "_redirects")
 
 
 def write_headers() -> None:
@@ -761,6 +788,9 @@ def write_root_config() -> None:
 [build]
   publish = "site"
   # Static production site. No build command: GitHub Pages mockups stay at the repo root.
+  # Do not add apex/www host redirects here. Netlify's primary-domain setting
+  # handles superiorroofs.com <-> www.superiorroofs.com. A forced host rule
+  # causes a redirect loop. Path redirects live in site/_redirects.
 
 [[edge_functions]]
   function = "preview-noindex"

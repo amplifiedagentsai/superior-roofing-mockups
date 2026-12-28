@@ -507,6 +507,30 @@ def closest_dest(path: str, migrated_slugs: set[str]) -> str:
     return "/"
 
 
+def assert_path_redirects(path: Path) -> None:
+    """Reject apex/www host redirects. Netlify primary-domain handles those."""
+    problems = []
+    for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        raw = line.strip()
+        if not raw or raw.startswith("#"):
+            continue
+        parts = raw.split()
+        src = parts[0]
+        dest = parts[1] if len(parts) > 1 else ""
+        if src.startswith(("http://", "https://")) or dest.startswith(("http://", "https://")) or not src.startswith("/"):
+            problems.append(f"{path}:{i}: host-level redirect is not allowed: {raw}")
+    toml = ROOT / "netlify.toml"
+    if toml.exists():
+        for line in toml.read_text(encoding="utf-8").splitlines():
+            stripped = line.strip()
+            if stripped.startswith("#"):
+                continue
+            if re.search(r'(from|to)\s*=\s*"https?://', stripped):
+                problems.append("netlify.toml must not contain apex/www host redirects")
+    if problems:
+        raise SystemExit("\n".join(problems))
+
+
 def rewrite_redirects(migrated: list[dict]) -> None:
     existing = (OUT / "_redirects").read_text(encoding="utf-8").splitlines()
     # Drop old blog catch-alls that sent posts to service pages or home; rebuilt below.
@@ -579,6 +603,7 @@ def rewrite_redirects(migrated: list[dict]) -> None:
         seen_rules.add(key)
         lines.append(f"{src}  {dest}  301")
     (OUT / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    assert_path_redirects(OUT / "_redirects")
 
 
 def ensure_blog_og() -> None:
@@ -611,6 +636,7 @@ def main() -> None:
     postprocess_html()
     rewrite_sitemap()
     rewrite_redirects(migrated)
+    assert_path_redirects(OUT / "_redirects")
     print(json.dumps({"migrated": len(migrated), "pages": len(production_urls())}, indent=2))
 
 
