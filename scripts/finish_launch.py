@@ -360,7 +360,9 @@ def migrate_blogs() -> list[dict]:
 """
         dest = OUT / "blog" / slug / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
-        page = page_shell(title + " | Superior Roofing", description, canonical, article_body, f"{DOMAIN}/assets/og/blog.jpg")
+        og_name = f"blog-{slug}"
+        generate_blog_og(title, OUT / "assets" / "og" / f"{og_name}.jpg")
+        page = page_shell(title + " | Superior Roofing", description, canonical, article_body, f"{DOMAIN}/assets/og/{og_name}.jpg")
         dest.write_text(page, encoding="utf-8")
         migrated.append({"slug": slug, "title": title, "source": orig, "url": f"/blog/{slug}/"})
         cards.append(f'<li><a href="/blog/{slug}/">{html_lib.escape(title)}</a></li>')
@@ -382,6 +384,62 @@ def migrate_blogs() -> list[dict]:
     return migrated
 
 
+def generate_blog_og(title: str, dest: Path) -> None:
+    from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+
+    photo = OUT / "assets" / "stone-house.jpg"
+    canvas = Image.new("RGB", (1200, 630), "#2d2e32")
+    if photo.exists():
+        hero = Image.open(photo).convert("RGB")
+        src_w, src_h = hero.size
+        scale = max(1200 / src_w, 630 / src_h)
+        hero = hero.resize((max(1, int(src_w * scale)), max(1, int(src_h * scale))), Image.Resampling.LANCZOS)
+        left = (hero.width - 1200) // 2
+        top = (hero.height - 630) // 2
+        hero = hero.crop((left, top, left + 1200, top + 630))
+        hero = ImageEnhance.Brightness(hero).enhance(0.72)
+        canvas.paste(hero, (0, 0))
+    overlay = Image.new("RGBA", (1200, 630), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    for x in range(780):
+        alpha = int(210 * (1 - x / 780))
+        draw.line([(x, 0), (x, 630)], fill=(29, 29, 32, alpha))
+    draw.rectangle((0, 0, 1200, 10), fill=(193, 29, 66, 255))
+    draw.rectangle((0, 620, 1200, 630), fill=(193, 29, 66, 255))
+    canvas = Image.alpha_composite(canvas.convert("RGBA"), overlay).convert("RGB")
+    draw = ImageDraw.Draw(canvas)
+    logo_path = OUT / "assets" / "logo.png"
+    if logo_path.exists():
+        logo = Image.open(logo_path).convert("RGBA")
+        logo.thumbnail((280, 92), Image.Resampling.LANCZOS)
+        canvas.paste(logo, (56, 48), logo)
+    try:
+        title_font = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", 48)
+        sub_font = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 26)
+    except OSError:
+        title_font = ImageFont.load_default()
+        sub_font = title_font
+    words = title.split()
+    lines, current = [], ""
+    for word in words:
+        trial = (current + " " + word).strip()
+        if draw.textlength(trial, font=title_font) <= 700:
+            current = trial
+        else:
+            if current:
+                lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    y = 230
+    for line in lines[:4]:
+        draw.text((56, y), line, font=title_font, fill="#ffffff")
+        y += 58
+    draw.text((56, 540), "Superior Roofing Company of Georgia  ·  770-504-4652", font=sub_font, fill="#f1ebe1")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(dest, "JPEG", quality=82, optimize=True)
+
+
 def write_thank_you() -> None:
     body = """<section><div class="wrap"><h1>Thank you</h1><p>We received your estimate request. Call 770-504-4652 if you need us sooner.</p><p><a class="btn btn-red" href="/">Back to the homepage</a></p></div></section>"""
     dest = OUT / "thank-you" / "index.html"
@@ -391,7 +449,7 @@ def write_thank_you() -> None:
         "Thank you for contacting Superior Roofing Company of Georgia.",
         f"{DOMAIN}/thank-you/",
         body,
-        f"{DOMAIN}/assets/og/home.jpg",
+        f"{DOMAIN}/assets/og/thank-you.jpg",
     )
     html = html.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
     dest.write_text(html, encoding="utf-8")
