@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.superiorroofs.com/sitemap.xml
+Sitemap: https://superiorroofs.com/sitemap.xml
