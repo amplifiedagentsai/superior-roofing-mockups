@@ -12,8 +12,7 @@
     '--custom-chat-bubble-text-color:#FFFFFF!important;' +
     '--custom-chat-button-text-color:#FFFFFF!important;}' +
     'webchat-button button[aria-label="Toggle web chat widget"]{' +
-'@media (hover:hover){webchat-button button[aria-label="Toggle web chat widget"]:hover{background-color:#9F1536!important;}}';
-    'webchat-button button[aria-label="Toggle web chat widget"]:hover{background-color:#9F1536!important;}';
+    'background-color:#C11D42!important;color:#FFFFFF!important;}';
 
   function apply(frame) {
     try {
