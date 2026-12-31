@@ -1,0 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "site"
+  # Static production site. No build command: GitHub Pages mockups stay at the repo root.
+  # Do not add apex/www host redirects here. Netlify's primary-domain setting
+  # handles superiorroofs.com <-> www.superiorroofs.com. A forced host rule
+  # causes a redirect loop. Path redirects live in site/_redirects.
+
+[[edge_functions]]
+  function = "preview-noindex"
+  path = "/*"
